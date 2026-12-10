@@ -58,7 +58,7 @@ export class Kit {
   rock(r, c, x = 0, y = 0, z = 0, o = {}) {
     const g = new T.IcosahedronGeometry(r, 2), p = g.attributes.position, sd = o.seed || x * 3.1 + z * 7.7;
     for (let i = 0; i < p.count; i++) { v1.fromBufferAttribute(p, i); const k = 0.72 + 0.55 * noise(v1.x / r * 1.4 + sd, v1.y / r * 1.4 + v1.z / r * 1.7 + sd); p.setXYZ(i, v1.x * k, v1.y * k, v1.z * k); }
-    return this.geo(g, c, { x, y, z, ...o });
+    return this.geo(g, c, { x, y, z, smooth: 1, ...o });
   }
   torus(R, r, c, x = 0, y = 0, z = 0, o = {}) { return this.geo(new T.TorusGeometry(R, r, o.ts || 8, o.seg || 24, o.arc || Math.PI * 2), c, { x, y, z, keepNormals: true, ...o }); }
   tube(pts, r, c, o = {}) { const cv = new T.CatmullRomCurve3(pts.map((p) => new T.Vector3(...p)), !!o.closed); return this.geo(new T.TubeGeometry(cv, o.seg || pts.length * 5, r, o.rs || 6, !!o.closed), c, { keepNormals: true, ...o }); }
@@ -114,7 +114,7 @@ function smoothNormals(g) { // weld by position to average normals
 export const M = {
   std: new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, side: T.DoubleSide }),
   metal: new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.6, side: T.DoubleSide }),
-  glow: new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, fog: true }),
+  glow: Object.assign(new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide, fog: true }), { onBeforeCompile(s) { s.vertexShader = 'varying vec3 vGl;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vGl=position;'); s.fragmentShader = 'varying vec3 vGl;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n { vec3 q=vGl*2.3; diffuseColor.rgb*=.82+.26*sin(q.x+sin(q.y*1.7+q.z))*sin(q.y*1.3+q.z*.7+1.); }'); } }),
 };
 
 /* ---------- canvas textures ---------- */
@@ -393,4 +393,4 @@ const BOX = new T.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
 export function blocks(list, mat) { const m = new T.InstancedMesh(BOX, mat, list.length), d = new T.Object3D(); list.forEach((b, i) => { d.position.set(b.x, b.y || 0, b.z); d.scale.set(b.w, b.h, b.d); d.rotation.y = b.r || 0; d.updateMatrix(); m.setMatrixAt(i, d.matrix); m.setColorAt(i, col(b.c)); }); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; }
 
 export function setLayer(o, l) { o.traverse((c) => c.layers.set(l)); return o; }
-export function dispose(o) { const keep = new Set([...Object.values(M), ...Object.values(FM || {})]); const pg = new Set(Object.values(PL).flat().map((p) => p.geo)); o.traverse((c) => { if (c.geometry && !pg.has(c.geometry) && c.geometry !== BOX && c.geometry !== birdG) c.geometry.dispose(); const ms = c.material ? [].concat(c.material) : []; for (const m of ms) { if (keep.has(m) || Object.values(birdMats).includes(m)) continue; const rt = m.uniforms?.mirrorSampler?.value; if (rt?.dispose) rt.dispose(); m.dispose(); } if (c.isInstancedMesh) c.dispose(); }); }
+export function dispose(o) { const keep = new Set([...Object.values(M), ...Object.values(FM || {})]); const pg = new Set(Object.values(PL).flat().map((p) => p.geo)); o.traverse((c) => { if (c.geometry && !pg.has(c.geometry) && c.geometry !== BOX && c.geometry !== birdG) c.geometry.dispose(); const ms = c.material ? [].concat(c.material) : []; for (const m of ms) { if (m.userData.keep || keep.has(m) || Object.values(birdMats).includes(m)) continue; const rt = m.uniforms?.mirrorSampler?.value; if (rt?.dispose) rt.dispose(); m.dispose(); } if (c.isInstancedMesh) c.dispose(); }); }

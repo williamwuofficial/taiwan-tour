@@ -1,6 +1,7 @@
 // What you sit inside: train, bus, car, boat, café, hot spring. Eye is at the origin looking toward −z.
 import { T, Kit, rng, puffs, setLayer, col, mix } from '../core.js';
 import { lantern } from '../models.js';
+import { nz } from '../cine.js';
 
 function wall(k, { hw, hh, r, cx = 0, cy = 0, W = 8, H = 4, z = -1.3, d = 0.08, color, rim, extra = [] }) {
   const s = new T.Shape([[-W / 2, -H / 2], [W / 2, -H / 2], [W / 2, H / 2], [-W / 2, H / 2]].map((p) => new T.Vector2(...p)));
@@ -13,30 +14,43 @@ function curtain(color, x, w, h, y, z, seed) {
   g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); g.computeVertexNormals(); const m = new T.Mesh(g, CM); m.position.set(x, y, z); m.userData.swing = { z: 0.012, f: 1.3 }; return m;
 }
 const CM = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, side: T.DoubleSide });
-export const cabinMat = CM;
+export const cabinMat = CM, cabinPos = { value: new T.Vector3() };
+// light only reaches the inside through the window in front of you
+CM.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, { rp: cabinPos, uNz: { value: nz() } }); sh.vertexShader = 'varying vec3 vC;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vC=(modelMatrix*vec4(transformed,1.)).xyz;'); sh.fragmentShader = 'varying vec3 vC; uniform vec3 rp; uniform sampler2D uNz;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n { vec3 q=vC-rp; diffuseColor.rgb*=.82+.4*texture2D(uNz,vec2(q.x*.35+q.z*.2,q.y*2.6+q.z*1.7)).a-.1*texture2D(uNz,q.xy*.4).r; }').replace('#include <opaque_fragment>', `{ vec3 q=vC-rp; vec3 nW=inverseTransformDirection(normal,viewMatrix); vec3 w=vec3(clamp(q.x,-1.6,2.),.12,-1.45)-q; float d=length(w); float l=clamp(dot(nW,w/d)*.6+.4,0.,1.); outgoingLight*=(.1+1.15*l*l/(1.+d*d*.22)); }
+#include <opaque_fragment>`); };
+function rbox(w, h, d, r) { const s = new T.Shape(), a = w / 2 - r * 0.5, b = h / 2 - r * 0.5, q = Math.min(r * 1.2, a, b); s.moveTo(-a + q, -b); s.lineTo(a - q, -b); s.quadraticCurveTo(a, -b, a, -b + q); s.lineTo(a, b - q); s.quadraticCurveTo(a, b, a - q, b); s.lineTo(-a + q, b); s.quadraticCurveTo(-a, b, -a, b - q); s.lineTo(-a, -b + q); s.quadraticCurveTo(-a, -b, -a + q, -b); const bv = Math.min(r * 0.5, d * 0.4), g = new T.ExtrudeGeometry(s, { depth: Math.max(0.001, d - bv * 2), bevelEnabled: true, bevelSize: r * 0.5, bevelThickness: bv, bevelSegments: 4, curveSegments: 6 }); g.translate(0, 0, -(d - bv * 2) / 2); return g; }
 function cup(k, x, y, z, c = '#e8ece4', tea = '#a8692c') { k.lathe([[0.02, 0], [0.032, 0.005], [0.045, 0.05], [0.05, 0.09], [0.046, 0.09], [0.04, 0.05], [0, 0.02]], c, { x, y, z }); k.cyl(0.044, 0.004, tea, x, y + 0.07, z, { seg: 18 }); }
 function fin(k, ...more) { const g = k.build({ mat: CM, shadow: false }); g.traverse((o) => { o.receiveShadow = false; }); more.forEach((m) => m && g.add(m)); return setLayer(g, 1); }
 
 export const cabins = {
   train() {
-    const k = new Kit(), wallC = '#d9cdb6', trim = '#8a5a38';
-    wall(k, { hw: 1.02, hh: 0.49, r: 0.14, cy: 0.06, color: wallC, rim: '#b9bec2', extra: [2.45, -2.45], W: 9 });
-    k.box(9, 0.26, 0.05, trim, 0, -0.86, -1.22); k.box(9, 0.03, 0.16, '#6e4529', 0, -0.5, -1.18); k.box(9, 0.05, 0.3, '#c9bfa9', 0, 0.68, -1.15); k.beam([-4, 0.64, -0.95], [4, 0.64, -0.95], 0.014, '#c9cdd0', { metal: true });
-    // fold-down table with bento and tea
-    k.box(0.78, 0.028, 0.36, '#9a6840', 0.46, -0.5, -1.0); k.box(0.78, 0.04, 0.02, '#6e4529', 0.46, -0.51, -0.82); k.beam([0.46, -0.5, -0.95], [0.46, -0.85, -1.2], 0.018, '#8a8f94');
-    k.box(0.27, 0.05, 0.18, '#e2c392', 0.34, -0.472, -0.98, { ry: 0.15 }); k.box(0.25, 0.012, 0.16, '#f4efe2', 0.34, -0.426, -0.98, { ry: 0.15 }); k.box(0.12, 0.022, 0.11, '#8a4a22', 0.375, -0.418, -0.99, { ry: 0.3 }); k.ball(0.028, '#f1d9a0', 0.27, -0.412, -0.95); k.ball(0.016, '#f2a52c', 0.27, -0.392, -0.945); k.box(0.07, 0.015, 0.06, '#5d9a4a', 0.26, -0.416, -1.02); k.beam([0.2, -0.46, -0.86], [0.5, -0.46, -0.84], 0.005, '#b07a42');
-    cup(k, 0.72, -0.472, -0.98);
-    const seat = (x, f) => { k.box(0.12, 0.95, 0.5, '#2f5a86', x, -1.0, -0.82, { rz: f * 0.12 }); k.box(0.13, 0.2, 0.42, '#f2eee2', x + f * -0.1, -0.22, -0.82, { rz: f * 0.12 }); k.box(0.5, 0.14, 0.55, '#2f5a86', x - f * -0.3, -0.98, -0.82); };
-    seat(-1.16, 1); seat(1.2, -1);
-    const st = puffs([0, 1, 2, 3].map((i) => ({ x: 0.72 + (i % 2) * 0.01, y: -0.39, z: -0.98, s: 0.07 })), { opacity: 0.3, rise: 0.22, speed: 0.22, drift: 0.015, grow: 1.2, fog: false, near: 0.1 });
-    return fin(k, curtain('#3f6f9a', -0.97, 0.3, 1.06, 0.1, -1.16, 1), curtain('#3f6f9a', 1.06, 0.22, 1.06, 0.1, -1.16, 5), st);
+    const k = new Kit(), wood = '#6b3f22', dk = '#3a2113', cream = '#b9a98c', seatC = '#1f5358', piping = '#163b40';
+    wall(k, { hw: 1.42, hh: 0.5, r: 0.11, cx: 0.66, cy: 0.06, color: wood, rim: '#2a2c2e', extra: [3.86, -2.54, -5.74, 7.06], W: 17, H: 3.2, z: -1.28 });
+    // wood trim and pillars
+    for (const x of [-0.94, 2.26, -4.14, 5.46]) { k.geo(rbox(0.2, 1.7, 0.05, 0.02), dk, { x, y: 0.0, z: -1.17, smooth: 1 }); k.beam([x, -0.8, -1.1], [x, 0.66, -1.1], 0.012, '#a88a55', { metal: true }); for (const y of [0.5, -0.4]) k.ball(0.016, '#c9a866', x, y, -1.135, { metal: true, seg: 8, vseg: 6 }); }
+    k.box(17, 0.045, 0.2, '#8a5731', 0, -0.5, -1.14); k.box(17, 0.02, 0.03, '#b58a4e', 0, -0.47, -1.05); for (let x = -8; x < 8.4; x += 0.42) k.box(0.012, 0.7, 0.012, dk, x, -1.22, -1.195);
+    // luggage rack and ceiling
+    for (const z of [-0.62, -0.74, -0.86, -0.98]) k.beam([-8, 0.64, z], [8, 0.64, z], 0.008, '#b9995e', { metal: true }); for (let x = -8; x <= 8; x += 0.8) { k.beam([x, 0.64, -0.58], [x, 0.6, -1.18], 0.013, '#b9995e', { metal: true }); k.beam([x, 0.645, -0.58], [x, 0.7, -0.56], 0.01, '#b9995e', { metal: true }); } k.beam([-8, 0.7, -0.56], [8, 0.7, -0.56], 0.012, '#b9995e', { metal: true });
+    const ce = []; for (let i = 0; i <= 12; i++) { const a = i / 12 * Math.PI; ce.push([0.5 - Math.cos(a) * 1.85, 0.75 + Math.sin(a) * 0.55]); } for (let i = 0; i < 12; i++) { const [z0, y0] = ce[i], [z1, y1] = ce[i + 1]; k.geo(new T.PlaneGeometry(17, Math.hypot(z1 - z0, y1 - y0)), cream, { y: (y0 + y1) / 2, z: (z0 + z1) / 2, rx: Math.PI / 2 - Math.atan2(y1 - y0, z1 - z0) }); }
+    for (let x = -6.6; x < 7; x += 2.2) { k.at(x, 1.24, 0.5, 0, () => { k.torus(0.2, 0.01, '#7d8588', 0, -0.16, 0, { rx: Math.PI / 2, metal: true }); k.torus(0.12, 0.008, '#7d8588', 0, -0.2, 0, { rx: Math.PI / 2, metal: true }); k.cyl(0.05, 0.16, '#6d7578', 0, -0.16, 0); }); k.box(0.5, 0.03, 0.12, '#ffdca8', x + 1.1, 1.2, 0.5, { glow: 1.4 }); }
+    // far side of the carriage, floor and end doors
+    k.box(17, 0.02, 4, '#2c2a28', 0, -1.3, 0.5); k.box(17, 1.1, 0.06, wood, 0, -1.28, 2.32); k.box(17, 0.5, 0.06, wood, 0, 0.5, 2.32); for (let x = -6.4; x < 8; x += 3.2) { k.box(0.4, 0.9, 0.06, dk, x - 1.6, -0.2, 2.31); k.box(2.8, 0.72, 0.02, '#8fa6b4', x, -0.2, 2.36, { glow: 0.85 }); }
+    for (const x of [-8.2, 8.2]) { k.box(0.08, 3, 4, wood, x, -1.3, 0.5); k.box(0.1, 1.9, 0.8, dk, x * 0.995, -1.3, 0.5); k.box(0.12, 0.7, 0.5, '#6f8694', x * 0.993, -0.2, 0.5, { glow: 0.5 }); }
+    const seat = (x, z, f) => k.at(x, -1.3, z, f > 0 ? 0 : Math.PI, () => { for (const zz of [-0.25, 0.27]) { k.geo(rbox(0.48, 1.0, 0.13, 0.06), seatC, { x: -0.02, y: 0.82, z: zz, ry: Math.PI / 2, rx: 0, smooth: 1 }); for (const q of [-0.14, 0, 0.14]) k.box(0.012, 0.72, 0.008, piping, 0.052, 0.42, zz + q); k.geo(rbox(0.44, 0.24, 0.16, 0.05), '#d9d1bd', { x: -0.01, y: 1.2, z: zz, ry: Math.PI / 2, smooth: 1 }); k.geo(rbox(0.48, 0.5, 0.15, 0.06), seatC, { x: 0.3, y: 0.42, z: zz, ry: Math.PI / 2, rx: Math.PI / 2, smooth: 1 }); } k.box(0.5, 0.3, 0.95, '#1d1f22', 0.25, 0.06, 0.01); for (const zz of [-0.54, 0.56]) { k.beam([0.02, 0.66, zz], [0.5, 0.64, zz], 0.03, '#8a5731', { seg: 8 }); k.beam([0.46, 0.64, zz], [0.46, 0.34, zz], 0.014, '#999'); } });
+    for (const x of [-7.4, -5.55, -3.7, -1.5, 3.95, 5.8]) seat(x, -0.6, 1); seat(1.85, -0.6, -1); for (const x of [-7, -5.1, -3.2, -1.3, 0.6, 2.5, 4.4, 6.3]) seat(x, 1.7, 1);
+    // table, lunchbox, tea
+    k.geo(rbox(0.8, 0.46, 0.03, 0.05), '#7d4a28', { x: 0.45, y: -0.5, z: -0.98, rx: Math.PI / 2, smooth: 0 }); k.geo(rbox(0.82, 0.48, 0.012, 0.05), '#b58a4e', { x: 0.45, y: -0.515, z: -0.98, rx: Math.PI / 2 }); k.beam([0.45, -0.52, -1.0], [0.45, -1.3, -1.15], 0.02, '#8a8f94', { metal: true });
+    k.at(0.36, -0.475, -0.96, 0.22, () => { k.cyl(0.125, 0.045, '#c79a5f', 0, 0, 0, { seg: 28 }); k.cyl(0.115, 0.01, '#e9e3d3', 0, 0.042, 0, { seg: 28 }); k.geo(rbox(0.11, 0.09, 0.02, 0.02), '#6e3517', { x: 0.02, y: 0.06, z: -0.02, rx: Math.PI / 2, smooth: 1 }); k.ball(0.026, '#8a5a34', -0.06, 0.06, 0.03, { s: [1, 0.8, 1.2] }); k.ball(0.03, '#4d6b33', -0.05, 0.053, -0.05, { s: [1.2, 0.5, 1] }); k.ball(0.02, '#c9973f', 0.05, 0.057, 0.06); k.beam([0.14, 0.006, 0.1], [0.2, 0.006, -0.12], 0.004, '#9a6b3c'); k.beam([0.155, 0.006, 0.1], [0.215, 0.006, -0.12], 0.004, '#9a6b3c'); });
+    cup(k, 0.66, -0.482, -0.98);
+    const st = puffs([0, 1, 2, 3].map((i) => ({ x: 0.66 + (i % 2) * 0.01, y: -0.39, z: -0.98, s: 0.07 })), { opacity: 0.2, rise: 0.2, speed: 0.2, drift: 0.015, grow: 1.2, fog: false, near: 0.1 });
+    return fin(k, curtain('#8f7f5d', -0.78, 0.16, 1.02, 0.07, -1.13, 1), curtain('#8f7f5d', 2.08, 0.2, 1.02, 0.07, -1.13, 5), st);
   },
   bus() {
-    const k = new Kit(); wall(k, { hw: 1.06, hh: 0.54, r: 0.09, cy: 0.1, color: '#c9d2c9', rim: '#22262a', extra: [2.4, -2.4], W: 9 });
-    k.box(9, 0.05, 0.12, '#5c6660', 0, -0.49, -1.2); k.beam([-4, 0.56, -0.9], [4, 0.56, -0.9], 0.015, '#d7dadd', { metal: true }); k.beam([-0.98, -1.2, -0.95], [-0.98, 1, -0.95], 0.018, '#e7c344');
-    for (const x of [0.98]) { k.box(0.5, 0.62, 0.13, '#c9583f', x + 0.15, -1.02, -0.78); k.at(x, -0.4, -0.85, 0, () => { k.box(0.13, 0.6, 0.48, '#c9583f', 0, -0.35, 0); k.box(0.15, 0.2, 0.36, '#f1eadb', 0, 0.08, 0); k.ball(0.1, '#c9583f', 0, 0.26, 0, { s: [0.7, 0.6, 2.2] }); }, 1, 0, 0.08); }
+    const k = new Kit(); wall(k, { hw: 1.5, hh: 0.54, r: 0.09, cx: 0.5, cy: 0.1, color: '#8f958c', rim: '#1b1e21', extra: [3.8, -2.8], W: 14 }); k.box(14, 0.05, 2.2, '#8f938c', 0, 0.95, -0.2); k.box(14, 0.04, 3, '#2c2e30', 0, -1.4, 0);
+    k.box(9, 0.05, 0.12, '#5c6660', 0, -0.49, -1.2); k.beam([-4, 0.56, -0.9], [4, 0.56, -0.9], 0.015, '#d7dadd', { metal: true }); k.beam([-1.02, -1.2, -0.95], [-1.02, 1, -0.95], 0.018, '#e7c344');
+    for (const x of [1.25, -2.6, -4.2, 2.9]) { k.box(0.5, 0.62, 0.13, '#c9583f', x + 0.15, -1.02, -0.78); k.at(x, -0.4, -0.85, 0, () => { k.box(0.13, 0.6, 0.48, '#c9583f', 0, -0.35, 0); k.box(0.15, 0.2, 0.36, '#f1eadb', 0, 0.08, 0); k.ball(0.1, '#c9583f', 0, 0.26, 0, { s: [0.7, 0.6, 2.2] }); }, 1, 0, 0.08); }
     k.box(0.3, 0.2, 0.02, '#3a6ea5', 0.7, -0.75, -1.2); const g = fin(k);
-    for (const x of [-0.55, -0.05, 0.45]) { const q = new Kit(); q.box(0.025, 0.16, 0.012, '#3a3f44', 0, -0.16, 0); q.torus(0.06, 0.012, '#f2b93b', 0, -0.215, 0); const m = fin(q); m.position.set(x, 0.56, -0.9); m.userData.swing = { x: 0.05, z: 0.1, f: 2.1 + x }; g.add(m); }
+    for (const x of [-0.55, -0.05, 0.45]) { const q = new Kit(); q.box(0.025, 0.16, 0.012, '#3a3f44', 0, -0.16, 0); q.torus(0.05, 0.006, '#c9c4b4', 0, -0.215, 0); const m = fin(q); m.position.set(x, 0.56, -0.9); m.userData.swing = { x: 0.05, z: 0.1, f: 2.1 + x }; g.add(m); }
     return setLayer(g, 1);
   },
   car() { // passenger seat on the right-hand side, car moves toward −x
@@ -52,7 +66,7 @@ export const cabins = {
   boat() {
     const k = new Kit(), W = '#8a5a36'; for (const x of [-1.22, 1.22]) k.box(0.1, 2.6, 0.1, '#a5402c', x, -1.6, -1.3); k.box(7, 0.16, 0.18, W, 0, 0.6, -1.3); k.box(7, 0.06, 1.6, '#6b4328', 0, 0.74, -0.6); for (let i = 0; i < 24; i++) k.box(0.14, 0.12, 0.02, i % 2 ? '#e8ddc4' : '#c23a2c', -3.45 + i * 0.3, 0.5, -1.22);
     k.box(7, 0.07, 0.12, W, 0, -0.5, -1.3); k.box(7, 0.05, 0.06, W, 0, -0.95, -1.3); for (let i = 0; i < 24; i++) k.cyl(0.02, 0.45, '#c9a066', -3.45 + i * 0.3, -0.93, -1.3, { seg: 6 }); k.box(7, 0.1, 2, '#74492b', 0, -1.45, -0.6); const g = fin(k);
-    for (const x of [-0.82, 0, 0.82]) { const q = new Kit(); q.cyl(0.004, 0.1, '#222', 0, -0.1, 0); lantern(q, 0, -0.21, 0, 0.085, 1.5); const m = fin(q); m.position.set(x, 0.6, -1.3); m.userData.swing = { z: 0.1, x: 0.07, f: 1.1 + Math.abs(x) * 0.1 }; g.add(m); }
+    for (const x of [-0.82, 0, 0.82]) { const q = new Kit(); q.cyl(0.004, 0.1, '#222', 0, -0.1, 0); lantern(q, 0, -0.16, 0, 0.05, 1.2); const m = fin(q); m.position.set(x, 0.6, -1.3); m.userData.swing = { z: 0.1, x: 0.07, f: 1.1 + Math.abs(x) * 0.1 }; g.add(m); }
     return setLayer(g, 1);
   },
   cafe() {
@@ -63,8 +77,8 @@ export const cabins = {
     const g = fin(k); const q = new Kit(); // the cat
     const O = '#d9883a', wh = '#f6efe2'; q.ball(0.13, O, 0, 0.1, 0, { s: [1.35, 0.9, 0.85] }); q.ball(0.075, O, -0.15, 0.19, 0.02); q.ball(0.04, wh, -0.18, 0.165, 0.065, { s: [1, 0.7, 0.7] }); for (const z of [-0.035, 0.055]) q.cone(0.028, 0.06, O, -0.15, 0.24, z, { seg: 4 }); q.ball(0.05, wh, -0.12, 0.03, 0.07, { s: [1.5, 0.6, 0.7] }); for (let i = 0; i < 4; i++) q.box(0.02, 0.005, 0.2, '#a85f1f', -0.04 + i * 0.05, 0.2 - i * i * 0.003, 0, { rx: 0 }); const cat = fin(q); cat.position.set(0.82, -0.42, -1.3); cat.userData.breathe = 1; g.add(cat);
     const tq = new Kit(); tq.tube([[0, 0, 0], [0.06, -0.06, 0.03], [0.07, -0.18, 0.05], [0.12, -0.23, 0.05]], 0.022, O); const tail = fin(tq); tail.position.set(0.98, -0.36, -1.24); tail.userData.swing = { z: 0.35, f: 1.4, always: 1 }; g.add(tail);
-    for (const x of [-0.75, -0.25, 0.25, 0.75]) { const l = new Kit(); l.cyl(0.004, 0.12, '#222', 0, -0.12, 0); lantern(l, 0, -0.26, 0, 0.12, 1.7); const m = fin(l); m.position.set(x, 0.72, -1.75); m.userData.swing = { z: 0.09, x: 0.06, f: 1.2 + x * 0.1, always: 1 }; g.add(m); }
-    g.add(puffs([...Array(6)].map((_, i) => ({ x: i < 3 ? -0.06 : 0.04, y: -0.44, z: -0.8, s: 0.1 })), { opacity: 0.32, rise: 0.34, speed: 0.17, drift: 0.025, grow: 1.3, fog: false, near: 0.1 })); return setLayer(g, 1);
+    for (const x of [-0.75, -0.25, 0.25, 0.75]) { const l = new Kit(); l.cyl(0.004, 0.12, '#222', 0, -0.12, 0); lantern(l, 0, -0.24, 0, 0.1, 1.5); const m = fin(l); m.position.set(x, 0.72, -1.75); m.userData.swing = { z: 0.09, x: 0.06, f: 1.2 + x * 0.1, always: 1 }; g.add(m); }
+    g.add(puffs([...Array(6)].map((_, i) => ({ x: i < 3 ? -0.06 : 0.04, y: -0.44, z: -0.8, s: 0.1 })), { opacity: 0.1, rise: 0.34, speed: 0.17, drift: 0.025, grow: 1.3, fog: false, near: 0.1 })); return setLayer(g, 1);
   },
   spa() {
     const k = new Kit(), W = '#7a4a2a'; k.box(7, 0.16, 0.18, W, 0, 0.6, -1.5); k.box(7, 0.8, 0.1, '#3d2417', 0, 0.75, -1.45); k.box(0.13, 3, 0.13, W, -1.28, -1.8, -1.45); const r = rng(4);

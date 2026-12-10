@@ -20,6 +20,7 @@ Then open http://localhost:5181.
 | File | What it does |
 |---|---|
 | `js/core.js` | Plants, water, sky, weather, birds |
+| `js/cine.js` | The film look: cloud-filled sky, forested mountains, sea, leaf-by-leaf plants, final grade |
 | `js/models.js` | Landmarks and icons |
 | `js/tour/scenes.js` | The 13 scenes |
 | `js/tour/cabins.js` | Vehicle interiors |

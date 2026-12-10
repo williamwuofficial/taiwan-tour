@@ -1,5 +1,5 @@
 // Hand-built 3D landmarks & icons. Every model is drawn into a Kit, base at y=0.
-import { T, Kit, rng, lerp, col, mix, M, fbm } from './core.js';
+import { T, Kit, rng, lerp, smooth, col, mix, M, fbm } from './core.js';
 
 const GOLD = '#e0a637', RED = '#b5352a', TEAL = '#3f9d92', WHITE = '#f3efe6', STONE = '#b9b3a6', WOOD = '#7b4a2c', GREEN = '#4b8a4a';
 const pi = Math.PI;
@@ -106,7 +106,9 @@ export function house(k, { w = 4, d = 3, h = 2.8, wall = '#4a4340', roof = '#2e3
   const n = Math.max(2, Math.round(w / 1.2)); for (let i = 0; i < n; i++) { const x = -w / 2 + (i + 0.5) * w / n; if (r() < 0.75) { k.box(w / n * 0.62, h * 0.42, 0.06, ['#ffb35a', '#ffc978', '#ff9a48'][i % 3], x, h * 0.38, d / 2 + 0.01, { glow }); k.box(w / n * 0.66, 0.06, 0.1, '#2a1c14', x, h * 0.58, d / 2 + 0.02); k.box(0.05, h * 0.44, 0.1, '#2a1c14', x, h * 0.37, d / 2 + 0.02); } }
   for (let i = 0; i < lanterns; i++) lantern(k, -w / 2 + (i + 0.5) * w / lanterns, h - 0.35, d / 2 + 0.4, 0.2, glow * 1.4); return k;
 }
-export function lantern(k, x, y, z, r = 0.25, glow = 1.8) { k.ball(r, '#e8301c', x, y, z, { s: [1, 1.15, 1], glow, seg: 12, vseg: 8 }); k.cyl(r * 0.45, r * 0.18, '#d9a53a', x, y + r * 1.08, z, { seg: 8 }); k.cyl(r * 0.45, r * 0.18, '#d9a53a', x, y - r * 1.25, z, { seg: 8 }); k.cyl(r * 0.06, r * 0.9, '#d9a53a', x, y - r * 2.1, z, { seg: 4 }); return k; }
+export function lantern(k, x, y, z, r = 0.25, glow = 1.8) { // paper lantern: ribs, lit from a lamp low inside
+  const g = new T.SphereGeometry(r, 36, 14), p = g.attributes.position, cs = [], hot = col('#ff9a3a'), red = col('#c8160e'), dk = col('#6a0a08'); for (let i = 0; i < p.count; i++) { const t = p.getY(i) / r, a = Math.atan2(p.getZ(i), p.getX(i)), rib = 0.5 + 0.5 * Math.cos(a * 12), q = red.clone().lerp(hot, Math.exp(-((t + 0.25) ** 2) * 4) * 0.55 * (0.55 + 0.45 * rib)).lerp(dk, smooth(0.45, 1, Math.abs(t)) * 0.85).multiplyScalar(glow * 0.72 * (0.72 + 0.28 * rib)); cs.push(q.r, q.g, q.b); p.setXYZ(i, p.getX(i) * (0.96 + 0.04 * rib), p.getY(i), p.getZ(i) * (0.96 + 0.04 * rib)); }
+  g.setAttribute('color', new T.Float32BufferAttribute(cs, 3)); k.geo(g, '#fff', { x, y, z, s: [1, 0.92, 1], glow: 1, keepNormals: true }); for (const s of [0.84, -1]) k.cyl(r * 0.42, r * 0.16, '#a8772c', x, y + r * s, z, { seg: 16 }); k.cyl(r * 0.07, r * 0.8, '#b8321f', x, y - r * 1.8, z, { seg: 8, rt: r * 0.03 }); return k; }
 export function teahouse(k, g = 1.6) { // Jiufen-style stacked teahouse
   let y = 0; const W = [9, 8.2, 7]; for (let l = 0; l < 3; l++) { const w = W[l]; k.box(w, 2.7, 5, '#3c2b25', 0, y, -0.3 * l); for (let i = 0; i < 8; i++) { const x = -w / 2 + (i + 0.5) * w / 8; k.box(w / 8 * 0.78, 1.5, 0.06, i % 3 ? '#ffb055' : '#ff8f3e', x, y + 0.75, 2.5 - 0.3 * l, { glow: g }); k.box(0.06, 1.6, 0.1, '#23140e', x, y + 0.7, 2.53 - 0.3 * l); k.box(w / 8 * 0.8, 0.05, 0.1, '#23140e', x, y + 1.45, 2.53 - 0.3 * l); }
     k.roof({ w: w + 1.6, d: 6.4, rw: w - 0.2, rd: l === 2 ? 0.2 : 4.8, h: l === 2 ? 1.9 : 0.7, y: y + 2.6, z: -0.3 * l, up: 0.35, color: '#3d5b50', trim: '#8f2d20', cols: 20 }); for (let i = 0; i < 9; i++) lantern(k, -w / 2 - 0.2 + i * (w + 0.4) / 8, y + 2.25, 3.3 - 0.3 * l, 0.23, g * 1.2); k.box(w + 0.6, 0.12, 0.1, '#8f2d20', 0, y + 0.5, 3.2 - 0.3 * l); y += 3.1; } return k;

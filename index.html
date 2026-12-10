@@ -23,10 +23,14 @@
   <h1><span id="capName"></span> <span id="capZh" lang="zh-Hant"></span></h1>
   <p id="capNote"></p>
 </section>
+<p id="hint">Drag to look around. Scroll to zoom.</p>
+<ol id="guide" aria-label="Stops"></ol>
 <footer id="player">
-  <div class="ctl"><button id="prev"></button><button id="play" class="big"></button><button id="next"></button></div>
-  <div class="line"><div id="track"></div><input id="scrub" class="sr" type="range" min="0" value="0" aria-label="Tour timeline"></div>
-  <div class="ctl end"><span id="time">0:00</span><button id="full"></button></div>
+  <button id="play"></button>
+  <span id="time">0:00</span>
+  <div class="line"><div id="track"><div id="ticks"></div><div id="fill"></div><div id="head"></div><span id="tip"></span></div><input id="scrub" class="sr" type="range" min="0" value="0" aria-label="Tour timeline"></div>
+  <button id="stops" aria-expanded="false" aria-controls="guide">Stops</button>
+  <button id="full"></button>
 </footer>
 <p class="nogl-msg">This page needs WebGL, which your browser has turned off. Turn on hardware acceleration and reload.</p>
 <script type="module" src="js/tour/main.js"></script>

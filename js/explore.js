@@ -1,45 +1,65 @@
 import { T, Kit, col, mix, clamp, lerp, smooth, M } from './core.js';
+import { nz } from './cine.js';
 import { icons, icon, spinParts, thumbnails, glyphs, vehicles, train } from './models.js';
 import { places } from './places.js';
 import { scenes } from './tour/meta.js';
 
 const $ = (s) => document.querySelector(s), canvas = $('#map');
 let R; try { R = new T.WebGLRenderer({ canvas, antialias: true }); } catch { document.body.classList.add('nogl'); throw new Error('WebGL unavailable'); }
-R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.12; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.setPixelRatio(Math.min(devicePixelRatio, 1.75));
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 0.5, 300), isl = new T.Group(); scene.add(isl);
-scene.add(new T.HemisphereLight('#ffffff', '#7fa8b8', 1.7)); const sun = new T.DirectionalLight('#fff3dc', 2.6); sun.position.set(-16, 24, -8); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 22, bottom: -22, near: 1, far: 70 }); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.03; scene.add(sun);
+// late sun, low in the west
+const SUN = new T.Vector3(-0.8, 0.62, -0.42).normalize(); scene.background = col('#1a1420'); scene.add(new T.HemisphereLight('#cfc8e4', '#77594a', 1.9)); const sun = new T.DirectionalLight('#ffc182', 4.6); sun.position.copy(SUN).multiplyScalar(40); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 90 }); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03; scene.add(sun);
 const W = 455, H = 760, SC = 20, toX = (px) => (px - W / 2) / SC, toZ = (py) => (py - H / 2) / SC;
 const ll2 = ([lon, lat]) => [((((lon + 180) / 360 * 512 - 426) * 256 - 100) / 2), ((((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * 512 - 218) * 256 - 140) / 2)];
 
+const env = { uT: { value: 0 }, uNz: { value: nz() } }, SHADE = 'float cloudAt(vec2 p){ vec2 q=p*.021+uT*vec2(.0016,.0006); float n=texture2D(uNz,q).r*.65+texture2D(uNz,q*2.7+uT*.0009).g*.35; return smoothstep(.5,.72,n); }\n';
 /* ---- island from the height map ---- */
 const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data/map.png'; });
 const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g2 = cv.getContext('2d', { willReadFrequently: true }); g2.drawImage(im, 0, 0); const px = g2.getImageData(0, 0, W, H).data;
 const ht = new Float32Array(W * H), sd = new Float32Array(W * H); for (let i = 0; i < W * H; i++) { ht[i] = (px[i * 4] * 256 + px[i * 4 + 1]) / 8; sd[i] = (px[i * 4 + 2] - 128) / 2; }
-const hy = (m) => Math.pow(Math.max(0, m) / 3900, 0.8) * 1.75;
+const hy = (m) => Math.pow(Math.max(0, m) / 3900, 0.85) * 2.5;
 const sample = (x, y) => { const xi = clamp(Math.floor(x), 0, W - 2), yi = clamp(Math.floor(y), 0, H - 2), u = x - xi, v = y - yi, k = yi * W + xi; return lerp(lerp(ht[k], ht[k + 1], u), lerp(ht[k + W], ht[k + W + 1], u), v); };
 const at = (p, q) => new T.Vector3(toX(p), hy(sample(p, q)), toZ(q));
 {
-  const pos = new Float32Array(W * H * 3), cl = new Float32Array(W * H * 3), idx = [], A = col('#1fa596'), B = col('#48c4ae'), C = col('#7fc39c'), D = col('#b5d8b6'), P = col('#cfc4d8'), q = new T.Color();
-  for (let j = 0, k = 0; j < H; j++) for (let i = 0; i < W; i++, k++) { const m = ht[k]; pos[k * 3] = toX(i); pos[k * 3 + 1] = hy(m); pos[k * 3 + 2] = toZ(j); const edge = smooth(0, 9, sd[k]); if (m < 260) q.copy(B).lerp(A, edge).lerp(col('#2cb3a0'), smooth(60, 260, m) * 0.6); else if (m < 2500) q.copy(C).lerp(D, smooth(260, 2200, m)); else q.copy(D).lerp(P, smooth(2500, 2800, m)); cl[k * 3] = q.r; cl[k * 3 + 1] = q.g; cl[k * 3 + 2] = q.b; }
+  const pos = new Float32Array(W * H * 3), cl = new Float32Array(W * H * 3), idx = [], A = col('#7d8446'), B = col('#a39a68'), C = col('#5a7a3a'), D = col('#7d8a52'), P = col('#a3968a'), q = new T.Color();
+  for (let j = 0, k = 0; j < H; j++) for (let i = 0; i < W; i++, k++) { const m = ht[k]; pos[k * 3] = toX(i); pos[k * 3 + 1] = hy(m); pos[k * 3 + 2] = toZ(j); const edge = smooth(0, 9, sd[k]); if (m < 260) q.copy(B).lerp(A, edge).lerp(C, smooth(60, 260, m)); else if (m < 2500) q.copy(C).lerp(D, smooth(260, 2200, m)); else q.copy(D).lerp(P, smooth(2500, 2800, m)); cl[k * 3] = q.r; cl[k * 3 + 1] = q.g; cl[k * 3 + 2] = q.b; }
   for (let j = 0; j < H - 1; j++) for (let i = 0; i < W - 1; i++) { const k = j * W + i; if (Math.max(sd[k], sd[k + 1], sd[k + W], sd[k + W + 1]) > -0.1) idx.push(k, k + W, k + 1, k + 1, k + W, k + W + 1); }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(cl, 3)); g.setAttribute('sdf', new T.BufferAttribute(sd, 1)); g.setIndex(idx); g.computeVertexNormals();
-  const mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.78 }); mat.onBeforeCompile = (s) => { s.vertexShader = 'attribute float sdf; varying float vS;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vS=sdf;'); s.fragmentShader = 'varying float vS;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n if(vS<0.) discard; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.94,.86),smoothstep(1.4,.2,vS)*.5);'); };
+  const mat = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }); mat.onBeforeCompile = (s) => { Object.assign(s.uniforms, env); s.vertexShader = 'attribute float sdf; varying float vS; varying vec3 vL;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vS=sdf; vL=position;'); s.fragmentShader = 'varying float vS; varying vec3 vL; uniform sampler2D uNz; uniform float uT;\n' + SHADE + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    if(vS<0.) discard; { vec2 q=vL.xz; vec4 a=texture2D(uNz,q*.9),b=texture2D(uNz,q*.23),f=texture2D(uNz,q*3.1); float low=smoothstep(.16,.03,vL.y); diffuseColor.rgb*=mix(.35+.95*a.b*f.b+.35*b.r,.7+.5*f.a,low); vec2 fc=floor(q*9.+b.rg*3.); float h=fract(sin(dot(fc,vec2(12.9,78.2)))*43758.5); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*mix(vec3(.75,1.,.6),vec3(1.35,1.2,.9),h),low*.6); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.5,.42,.3),smoothstep(2.2,.3,vS)*.6); diffuseColor.rgb*=1.-.45*cloudAt(q+vec2(1.6,.85)); }`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+    { float town=smoothstep(.52,.72,texture2D(uNz,vL.xz*.11+.3).r)*smoothstep(.14,.02,vL.y)*smoothstep(1.,5.,vS); vec2 g=vL.xz*26.; vec2 id=floor(g); float h=fract(sin(dot(id,vec2(41.3,289.1)))*45758.5); float d=length(fract(g)-.5); totalEmissiveRadiance+=vec3(1.,.66,.3)*step(.55,h)*smoothstep(.4,.05,d)*town*1.5; }`); };
   const m = new T.Mesh(g, mat); m.castShadow = m.receiveShadow = true; isl.add(m);
 }
 const sdf = new T.CanvasTexture(cv); sdf.minFilter = sdf.magFilter = T.LinearFilter; sdf.generateMipmaps = false;
-// coloured slabs under the island, cut out with the distance field: land edge, navy plinth, coral halo
-const slab = (y, d, c, shade = 0) => { const m = new T.Mesh(new T.PlaneGeometry(W / SC, H / SC).rotateX(-Math.PI / 2), new T.ShaderMaterial({ uniforms: { t: { value: sdf }, d: { value: d }, c: { value: col(c) } }, vertexShader: 'varying vec2 u; void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: `uniform sampler2D t; uniform float d; uniform vec3 c; varying vec2 u; void main(){ float s=0.; for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++) s+=texture2D(t,u+vec2(float(i),float(j))*vec2(1./455.,1./760.)).b; s=(s*10.2-128.)/2.; if(s<-d) discard; gl_FragColor=vec4(c*(1.+${shade.toFixed(2)}*smoothstep(-d,-d+14.,s)),1.); #include <tonemapping_fragment>\n #include <colorspace_fragment>\n}`.replace('#include <tone', '\n#include <tone') })); m.position.y = y; isl.add(m); return m; };
-for (let i = 0; i < 6; i++) slab(-0.02 - i * 0.03, 0, '#14705f'); for (let i = 0; i < 14; i++) slab(-0.2 - i * 0.035, 9, i ? '#1a2434' : '#253449'); slab(-0.95, 40, '#ff6a38', -0.1);
-// pale sea with slow sun-rays
-const rays = { uT: { value: 0 } }; { const m = new T.Mesh(new T.PlaneGeometry(400, 400).rotateX(-Math.PI / 2), new T.ShaderMaterial({ uniforms: rays, vertexShader: 'varying vec2 p; void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 p; uniform float uT; void main(){ float a=(atan(p.y,p.x)+uT*.012)/6.2831853*7.; float k=step(.5,fract(a)); vec3 c=mix(vec3(.43,.65,.82),vec3(.49,.70,.85),k); float f=fract(a*1.); c*=mix(1.,.985,f); gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}' })); m.position.y = -1; scene.add(m); }
+// the sea: moving swell, evening light, shallows and surf found from the coast distance
+const COAST = `float coast(vec2 p){ vec2 q=vec2((p.x*${SC}.+${W / 2}.)/${W}.,1.-(p.y*${SC}.+${H / 2}.)/${H}.); vec2 k=clamp(q,vec2(.004),vec2(.996)); float s=0.; for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++) s+=texture2D(t,k+vec2(float(i),float(j))*vec2(1.3/455.,1.3/760.)).b; s=(s*28.33-128.)*.5; return s-length(q-k)*300.; }\n`.replace(/(\d+\.\d+)\./g, '$1');
+const VS = 'varying vec3 wp; varying vec2 p; void main(){ p=position.xz; vec4 w=modelMatrix*vec4(position,1.); wp=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }';
+{ const m = new T.Mesh(new T.PlaneGeometry(700, 700).rotateX(-Math.PI / 2), new T.ShaderMaterial({ uniforms: { ...env, t: { value: sdf }, sun: { value: SUN } }, vertexShader: VS, fragmentShader: 'varying vec3 wp; varying vec2 p; uniform sampler2D t,uNz; uniform float uT; uniform vec3 sun;\n' + SHADE + COAST + `
+  float hgt(vec2 q){ return texture2D(uNz,q*.05+uT*vec2(.003,.002)).r*1.4+texture2D(uNz,q*.17-uT*vec2(.004,.006)).g*.6+texture2D(uNz,q*.6+uT*vec2(.012,-.008)).r*.2; }
+  void main(){ float c=coast(p); vec3 v=normalize(cameraPosition-wp); float e=.06; float h=hgt(p); vec3 n=normalize(vec3(h-hgt(p+vec2(e,0.)),e*5.2,h-hgt(p+vec2(0.,e)))); float fr=.03+.97*pow(1.-max(dot(n,v),0.),5.); vec3 r=reflect(-v,n);
+   vec3 sky=mix(vec3(.62,.34,.26),vec3(.13,.12,.24),smoothstep(0.,.75,r.y)); vec3 sea=mix(vec3(.03,.026,.05),vec3(.075,.052,.075),texture2D(uNz,p*.012).r); float sh=exp(min(c,0.)*.17); float rf=texture2D(uNz,p*.4).g; sea=mix(sea,vec3(.12,.17,.15),sh*(.65+.5*rf)); sea+=vec3(.10,.10,.08)*exp(min(c,0.)*.05)*.35;
+   vec3 col=mix(sea,sky,clamp(fr*1.5,0.,.9)); vec3 hv=normalize(v+sun); float g=max(dot(n,hv),0.); col+=vec3(1.,.55,.25)*(pow(g,140.)*.9+pow(g,22.)*.16); 
+   float w=fract(-c*.16+uT*.05+texture2D(uNz,p*.13).r*1.6); float foam=smoothstep(.0,.08,w)*smoothstep(.34,.08,w)*smoothstep(-7.,-.5,c)*smoothstep(.42,.6,texture2D(uNz,p*1.1+uT*.01).a); foam+=smoothstep(-1.6,-.2,c+rf); col=mix(col,vec3(.8,.68,.58),clamp(foam,0.,1.)*.75);
+   col*=1.-.4*cloudAt(p+vec2(1.6,.85)); col=mix(col,vec3(.28,.16,.17),smoothstep(40.,150.,length(wp))*.85); gl_FragColor=vec4(col,1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}` })); m.position.y = -0.015; isl.add(m); }
+// drifting cloud, built from thin layers, kept thin over the land so places stay readable
+for (let i = 0; i < 9; i++) { const m = new T.Mesh(new T.PlaneGeometry(160, 160).rotateX(-Math.PI / 2), new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...env, t: { value: sdf }, k: { value: i / 8 }, sun: { value: SUN } }, vertexShader: VS, fragmentShader: 'varying vec3 wp; varying vec2 p; uniform sampler2D t,uNz; uniform float uT,k; uniform vec3 sun;\n' + SHADE + COAST + `
+  float dn(vec2 q){ return cloudAt(q)*.62+texture2D(uNz,q*.16+uT*.004).r*.5+texture2D(uNz,q*.5-uT*.006).g*.22; }
+  void main(){ float base=cloudAt(p); if(base<.02) discard; float d=dn(p); float a=smoothstep(.52+k*.42,.8+k*.42,d)*smoothstep(.02,.3,base); a*=mix(1.,.1,smoothstep(-26.,2.,coast(p))); a*=smoothstep(78.,40.,length(p)); float l=clamp((d-dn(p+vec2(-.5,-.28)))*1.6+.45+k*.25,0.,1.); vec3 c=mix(vec3(.21,.15,.22),vec3(1.05,.72,.5),l); gl_FragColor=vec4(c,a*.36);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}` })); m.position.y = 2.7 + i * 0.1; m.renderOrder = 5 + i; isl.add(m); }
 /* ---- glowing railways ---- */
 const rails = await (await fetch('data/rails.json')).json(); let main = null;
-{ const k = new Kit(); for (const l of rails.lines) { const pts = []; for (let i = 0; i < l.p.length; i += 2) { const v = at(l.p[i], l.p[i + 1]); let m = v.y; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) m = Math.max(m, hy(sample(l.p[i] + a, l.p[i + 1] + b))); pts.push([v.x, m + 0.05, v.z]); } const r = l.k === 'a' ? 0.022 : 0.034; k.tube(pts, r, '#ffffff', { seg: pts.length * 3, rs: 5, glow: 1.6 }); if (l.k === 't' && (!main || pts.length > main.length)) main = pts; } const g = k.build(); isl.add(g); }
-const path = new T.CatmullRomCurve3(main.map((p) => new T.Vector3(...p))), cars = [0, 1, 2].map((i) => { const c = icon((k) => train(k, { cars: 1, body: i ? '#ffffff' : '#ff7647' }), 0.34); isl.add(c); return c; });
+{ const k = new Kit(); for (const l of rails.lines) { const pts = []; for (let i = 0; i < l.p.length; i += 2) { const v = at(l.p[i], l.p[i + 1]); let m = v.y; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) m = Math.max(m, hy(sample(l.p[i] + a, l.p[i + 1] + b))); pts.push([v.x, m + 0.035, v.z]); } const r = l.k === 'a' ? 0.012 : 0.02; k.tube(pts, r, '#ffc877', { seg: pts.length * 3, rs: 5, glow: 1.5 }); if (l.k === 't' && (!main || pts.length > main.length)) main = pts; } const g = k.build(); isl.add(g); }
+const path = new T.CatmullRomCurve3(main.map((p) => new T.Vector3(...p))), cars = [0, 1, 2].map((i) => { const c = icon((k) => train(k, { cars: 1, body: i ? '#f3ead8' : '#d9a441' }), 0.34); isl.add(c); return c; });
 
 /* ---- attractions ---- */
-const pins = places.map((p) => { const [x, y] = ll2(p.ll), root = at(x, y), g = icon(icons[p.id], p.s * 0.78), base = new T.Vector3(root.x + p.off[0], 0, root.z + p.off[1]); const bx = base.x * SC + W / 2, bz = base.z * SC + H / 2; base.y = (bx > 0 && bz > 0 && bx < W && bz < H ? hy(sample(bx, bz)) : 0) + 0.28; const k = new Kit(); k.cyl(p.s * 0.36, 0.09, '#fbf7ef', 0, -0.09, 0, { seg: 32 }); k.cyl(p.s * 0.39, 0.05, '#ff7647', 0, -0.14, 0, { seg: 32 }); const holder = new T.Group(); holder.add(k.build(), g); holder.position.copy(base); isl.add(holder);
-  const s = new Kit(); s.beam([root.x, root.y + 0.02, root.z], [base.x, base.y - 0.14, base.z], 0.018, '#1d2b3e'); s.ball(0.06, '#ff7647', root.x, root.y + 0.03, root.z); isl.add(s.build({ shadow: false }));
+const pins = places.map((p) => { const [x, y] = ll2(p.ll), root = at(x, y), g = icon(icons[p.id], p.s * 0.78), base = new T.Vector3(root.x + p.off[0], 0, root.z + p.off[1]); const bx = base.x * SC + W / 2, bz = base.z * SC + H / 2; base.y = (bx > 0 && bz > 0 && bx < W && bz < H ? hy(sample(bx, bz)) : 0) + 0.28; const k = new Kit(); k.cyl(p.s * 0.36, 0.1, '#4b4046', 0, -0.1, 0, { seg: 40 }); k.torus(p.s * 0.365, 0.016, '#ffca7a', 0, 0, 0, { rx: Math.PI / 2, seg: 40, glow: 1.2 }); const holder = new T.Group(); holder.add(k.build(), g); holder.position.copy(base); isl.add(holder);
+  const s = new Kit(); s.beam([root.x, root.y + 0.02, root.z], [base.x, base.y - 0.14, base.z], 0.012, '#e8c690'); s.ball(0.05, '#ffca7a', root.x, root.y + 0.03, root.z); isl.add(s.build({ shadow: false }));
   const b = document.createElement('button'); b.className = 'pin'; b.textContent = p.short || p.name; b.onclick = () => open(p.id); b.onpointerenter = () => (pin.hover = 1); b.onpointerleave = () => (pin.hover = 0); $('#labels').append(b); const pin = { p, holder, b, hover: 0, h: 0, root }; holder.traverse((o) => { o.userData.pin = pin; }); return pin; });
 places.forEach((p, i) => { pins[i].idx = i; });
 
@@ -48,11 +68,8 @@ const ctl = new T.OrbitControls(cam, canvas); Object.assign(ctl, { enableDamping
 let fly = null; const wide = () => innerWidth / innerHeight > 1.05;
 function home(instant) { isl.rotation.y = wide() ? -0.62 : 0; isl.updateMatrixWorld(); const a = innerWidth / innerHeight, d = wide() ? Math.max(48, 82 / a) : Math.max(58, 47 / a); goTo(new T.Vector3(wide() ? -1 : 0, 0, wide() ? 2.4 : 1), new T.Vector3(0, d * 0.82, d * 0.6), instant); }
 function goTo(target, offset, instant) { const pos = target.clone().add(offset); if (instant) { ctl.target.copy(target); cam.position.copy(pos); ctl.update(); } else fly = { t: 0, a: cam.position.clone(), b: pos, c: ctl.target.clone(), d: target.clone() }; }
-ctl.addEventListener('start', () => { fly = null; }); const REG = { North: [121.6, 25.02, 13], Central: [120.78, 23.9, 17], South: [120.55, 22.5, 18], East: [121.45, 23.6, 27] };
+ctl.addEventListener('start', () => { fly = null; });
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-$('#regions').innerHTML = ['All', ...Object.keys(REG)].map((r) => `<button data-r="${r}" aria-pressed="${r === 'All'}">${r === 'All' ? 'All Taiwan' : r}</button>`).join('');
-$('#regions').onclick = (e) => { const r = e.target.dataset.r; if (!r) return; close(); region(r); };
-function region(r) { document.body.classList.toggle('zoomed', r !== 'All'); for (const b of $('#regions').children) b.setAttribute('aria-pressed', b.dataset.r === r); if (r === 'All') return home(calm); const [lo, la, d] = REG[r], v = at(...ll2([lo, la])); isl.localToWorld(v); const k = wide() ? 1 : 1.5; goTo(v, new T.Vector3(0, d * k * 0.8, d * k * 0.75), calm); }
 
 /* ---- detail panel ---- */
 const img = thumbnails({ ...vehicles, close: { fn: glyphs.close, rx: 0.1, ry: -0.35 } }, 120); $('#shut').innerHTML = `<img src="${img.close}" alt="">`; $('#shut').onclick = () => close(true);
@@ -64,7 +81,7 @@ function open(id, push = true) {
   $('#panel').scrollTop = 0; document.body.classList.add('open'); if (model) sS.remove(model); model = icon(icons[id], 1.75, false); sS.add(model); $('#ttl').focus({ preventScroll: true }); document.title = `${p.name} · Explore Taiwan`; if (push) history.replaceState(null, '', '#' + id);
   const w = new T.Vector3(); sel.holder.getWorldPosition(w); const d = 12.5, sx = wide() ? Math.min(430, innerWidth) / innerWidth * d * 0.27 * cam.aspect : 0; goTo(new T.Vector3(w.x + sx, 0, w.z + (wide() ? 0 : 2.6)), new T.Vector3(0, d * 0.72, d * 0.72), calm);
 }
-function close(focus) { if (!sel) return; sel = null; pins.forEach((q) => q.b.classList.remove('on')); document.body.classList.remove('open'); document.title = 'Explore Taiwan · Taiwan Tour'; history.replaceState(null, '', location.pathname); if (focus) { region('All'); back?.focus?.(); } }
+function close(focus) { if (!sel) return; sel = null; pins.forEach((q) => q.b.classList.remove('on')); document.body.classList.remove('open'); document.title = 'Explore Taiwan · Taiwan Tour'; history.replaceState(null, '', location.pathname); if (focus) { home(calm); back?.focus?.(); } }
 $('#body').onclick = (e) => { const g = e.target.dataset.go; if (g) open(g); }; addEventListener('keydown', (e) => { if (e.key === 'Escape') close(true); });
 // clicking the 3D models
 const ray = new T.Raycaster(), m2 = new T.Vector2(); let down = null; const hit = (e) => { m2.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(m2, cam); const h = ray.intersectObjects(pins.map((p) => p.holder), true)[0]; return h?.object.userData.pin; };
@@ -78,11 +95,11 @@ function labels() { // project, then hide labels that would collide; nearest fir
   for (const p of order) { p.w ||= p.b.offsetWidth; p.bh ||= p.b.offsetHeight; const x = p.sx - p.w / 2, y = p.sy + 5, r = [x, y, x + p.w, y + p.bh]; const ok = p.vis && x > -p.w && x < innerWidth && y > 0 && y < innerHeight && !boxes.some((q) => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]); if (ok) boxes.push(r); p.b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; p.b.style.opacity = ok ? 1 : 0; p.b.style.pointerEvents = ok ? 'auto' : 'none'; p.b.style.zIndex = p === sel || p.hover ? 3 : 1; }
 }
 function loop(now) {
-  requestAnimationFrame(loop); const dt = Math.min(0.06, (now - last) / 1000); last = now; T0 += dt; rays.uT.value = T0;
+  requestAnimationFrame(loop); const dt = Math.min(0.06, (now - last) / 1000); last = now; T0 += dt; env.uT.value = T0;
   if (fly) { fly.t = Math.min(1, fly.t + dt / 1.25); const k = fly.t < 0.5 ? 4 * fly.t ** 3 : 1 - (-2 * fly.t + 2) ** 3 / 2; cam.position.lerpVectors(fly.a, fly.b, k); ctl.target.lerpVectors(fly.c, fly.d, k); if (fly.t === 1) fly = null; }
   ctl.target.x = clamp(ctl.target.x, -18, 18); ctl.target.z = clamp(ctl.target.z, -20, 20); ctl.update();
   for (const p of pins) { p.h = lerp(p.h, p.hover || p === sel ? 1 : 0, 1 - Math.exp(-dt * 9)); p.holder.children[1].position.y = p.h * 0.18 + (calm ? 0 : Math.sin(T0 * 1.4 + p.idx) * 0.02); p.holder.scale.setScalar((1 + p.h * 0.22) * clamp(cam.position.distanceTo(ctl.target) / 27, 1, 1.75)); p.holder.rotation.y = -isl.rotation.y + (calm ? 0 : Math.sin(T0 * 0.5 + p.idx * 1.3) * 0.22) - 0.35; spinParts(p.holder, dt); }
   cars.forEach((c, i) => { const u = ((T0 * 0.006 - i * 0.0022) % 1 + 1) % 1; path.getPointAt(u, c.position); path.getTangentAt(u, tmp); c.position.y += 0.02; c.rotation.y = -Math.atan2(tmp.z, tmp.x); });
   R.render(scene, cam); labels(); if (model && sel) { model.rotation.y = calm ? -0.5 : T0 * 0.55; spinParts(model, dt); spinR.render(sS, sC); }
 }
-document.querySelector('link[rel=icon]').href = img.train; R.compile(scene, cam); requestAnimationFrame(loop); document.body.classList.add('ready'); if (location.hash) open(location.hash.slice(1), false); addEventListener('hashchange', () => open(location.hash.slice(1), false)); window.explore = { open, close, region };
+document.querySelector('link[rel=icon]').href = img.train; R.compile(scene, cam); requestAnimationFrame(loop); document.body.classList.add('ready'); if (location.hash) open(location.hash.slice(1), false); addEventListener('hashchange', () => open(location.hash.slice(1), false)); window.explore = { open, close, home };
