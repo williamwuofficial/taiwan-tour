@@ -1,0 +1,2 @@
+// Scene ids and transport only, so the map page doesn't have to load the whole tour.
+export const scenes = [['taipei', 'train'], ['gaomei', 'train'], ['sunmoon', 'boat'], ['alishan', 'bus'], ['lotus', 'car'], ['loveriver', 'boat'], ['kenting', 'bus'], ['duoliang', 'train'], ['chishang', 'train'], ['taroko', 'train'], ['pingxi', 'train'], ['jiufen', 'cafe'], ['beitou', 'spa']].map(([id, by]) => ({ id, by }));

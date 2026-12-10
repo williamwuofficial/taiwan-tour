@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taiwan Tour</title>
+<meta name="description" content="Sit by the window and watch Taiwan go past: an endless animated journey by train, boat, bus and car.">
+<meta name="theme-color" content="#0d1522">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="modulepreload" href="vendor/three/three.min.js">
+</head>
+<body class="tour">
+<canvas id="view" aria-label="Animated scenery of Taiwan seen from inside a moving vehicle"></canvas>
+<div id="cover"></div>
+<header class="bar">
+  <a class="brand" href="index.html">Taiwan Tour <span lang="zh-Hant">臺灣漫遊</span></a>
+  <nav aria-label="Pages"><a href="index.html" aria-current="page">Tour</a><a href="explore.html">Explore</a></nav>
+</header>
+<section id="cap" aria-live="polite">
+  <p id="capBy"></p>
+  <h1><span id="capName"></span> <span id="capZh" lang="zh-Hant"></span></h1>
+  <p id="capNote"></p>
+</section>
+<footer id="player">
+  <div class="ctl"><button id="prev"></button><button id="play" class="big"></button><button id="next"></button></div>
+  <div class="line"><div id="track"></div><input id="scrub" class="sr" type="range" min="0" value="0" aria-label="Tour timeline"></div>
+  <div class="ctl end"><span id="time">0:00</span><button id="full"></button></div>
+</footer>
+<p class="nogl-msg">This page needs WebGL, which your browser has turned off. Turn on hardware acceleration and reload.</p>
+<script type="module" src="js/tour/main.js"></script>
+</body>
+</html>
