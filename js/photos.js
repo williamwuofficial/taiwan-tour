@@ -199,7 +199,7 @@ const P = {
   food_suncake: {"p": "c/c5/Baking_suncake_at_the_culinary_class_in_Baozhong_Junior_High_School_20130301.jpg", "w": 3872, "h": 2592, "by": "褒忠國中 雲端網", "lic": "CC BY 2.0", "alt": "Sun cakes, before baking"},
   food_bawan: {"p": "0/0e/Close-up_of_Bawan_in_bowl_at_table,_Beimenkou_Bawan_restaurant.jpg", "w": 3264, "h": 2448, "by": "Kenming Wang", "lic": "CC BY-SA 2.0", "alt": "Bawan in Changhua"},
   food_turkeyrice: {"p": "7/75/Chiayi_turkey_pilaf.jpg", "w": 4608, "h": 3456, "by": "Neville Wang", "lic": "CC BY-SA 4.0", "alt": "Chiayi turkey rice"},
-  food_oolong: {"p": "8/8b/Oolong_tea_leaves_-_character_for_tea_in_Chinese.jpg", "w": 2439, "h": 1833, "by": "Toby Oxborrow", "lic": "CC BY-SA 2.0", "alt": "Oolong tea leaves"},
+  food_oolong: {"p": "f/f1/In_the_Alishan_YUYUPAS_tea_garden.JPG", "w": 4928, "h": 3264, "by": "Hughon-zxl", "lic": "CC BY-SA 3.0", "alt": "A tea garden at Alishan"},
   food_beefsoup: {"p": "0/0f/16-%E5%8F%B0%E5%8D%97%E6%97%A9%E9%A4%90%E5%9C%8B%E8%8F%AF%E8%A1%97%E9%98%BF%E6%9D%91%E7%89%9B%E8%82%89%E6%B9%AF%EF%BC%8C%E5%8F%B0%E5%8D%97%E7%9C%9F%E5%A5%BD_(29484622036).jpg", "w": 5847, "h": 3903, "by": "Sinchen.Lin", "lic": "CC BY 2.0", "alt": "Beef soup for breakfast in Tainan"},
   food_danzai: {"p": "7/71/Tan_Tsai_Noodle_of_Tu_Hsiao_Yue_2015.jpg", "w": 2112, "h": 1408, "by": "Wpcpey", "lic": "CC BY 4.0", "alt": "Danzai noodles at Du Hsiao Yueh"},
   food_coffin: {"p": "e/e1/Coffin_bread_-_Tainan,_Taiwan_(2017).jpg", "w": 4416, "h": 2944, "by": "Riblet15", "lic": "CC BY-SA 4.0", "alt": "Coffin bread in Tainan"},
