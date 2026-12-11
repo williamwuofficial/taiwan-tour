@@ -13,7 +13,6 @@ export const maps = {
   yehliu: { at: '野柳地質公園 Yehliu Geopark', sights: { Queen: '野柳女王頭 Queen’s Head' }, eat: { 'Miaokou Night Market': '基隆廟口夜市' } },
   jiufen: { at: '九份老街 Jiufen Old Street', sights: { Shuqi: '豎崎路 九份', 'A teahouse': '九份 茶館 teahouse', 'Taro balls': '九份 芋圓', Jinguashi: '黃金博物館 Gold Museum Jinguashi' } },
   pingxi: { at: '十分老街 Shifen Old Street', sights: { Sky: '十分老街 Shifen Old Street', Shifen: '十分瀑布 Shifen Waterfall', Houtong: '猴硐貓村 Houtong Cat Village' } },
-  guishan: { at: '龜山島 Guishan Island', sights: { 'Hike 401': '龜山島401高地' }, eat: { 'Wushi Harbour': '烏石港 Wushi Harbour' } },
   taroko: { at: '太魯閣國家公園 Taroko National Park', sights: { Qingshui: '清水斷崖 Qingshui Cliffs', Tianxiang: '天祥 太魯閣 Tianxiang' }, eat: { 'Dongdamen Night Market': '東大門夜市 花蓮' } },
   chishang: { at: '池上 伯朗大道 Brown Avenue Chishang', sights: { Brown: '伯朗大道 Brown Avenue Chishang', 'A rice': '池上飯包 池上車站' } },
   duoliang: { at: '多良車站 Duoliang Station', eat: { 'Dawu Fishing Port': '大武漁港 台東' } },
@@ -49,7 +48,7 @@ const A = {
 };
 export const all = A;
 /** which official app to suggest at each place */
-export const local = { taipei101: 'metro', cks: 'metro', longshan: 'metro', palace: 'palace', raohe: 'metro', yangmingshan: 'metro', tamsui: 'metro', jiufen: 'tra', pingxi: 'tra', taroko: 'tra', chishang: 'taitung', duoliang: 'taitung', kenting: 'pingtung', loveriver: 'kaohsiung', dragontiger: 'kaohsiung', foguangshan: 'kaohsiung', tainan: 'tainan', gaomei: 'taichung', sunmoon: 'thsr', guishan: 'cwa', yehliu: 'cwa', alishan: 'alishan', taichung: 'taichung', lukang: 'thsr', hehuanshan: 'cwa', chimei: 'tainan', sicao: 'tainan', qixingtan: 'tra', sanxiantai: 'taitung' };
+export const local = { taipei101: 'metro', cks: 'metro', longshan: 'metro', palace: 'palace', raohe: 'metro', yangmingshan: 'metro', tamsui: 'metro', jiufen: 'tra', pingxi: 'tra', taroko: 'tra', chishang: 'taitung', duoliang: 'taitung', kenting: 'pingtung', loveriver: 'kaohsiung', dragontiger: 'kaohsiung', foguangshan: 'kaohsiung', tainan: 'tainan', gaomei: 'taichung', sunmoon: 'thsr', yehliu: 'cwa', alishan: 'alishan', taichung: 'taichung', lukang: 'thsr', hehuanshan: 'cwa', chimei: 'tainan', sicao: 'tainan', qixingtan: 'tra', sanxiantai: 'taitung' };
 /** more official pages, by place */
 const shuttle = ['Taiwan Tourist Shuttle buses', 'https://www.taiwantrip.com.tw/?language=en'];
 export const more = { lukang: [shuttle], sanxiantai: [shuttle], yehliu: [shuttle], jiufen: [shuttle], sunmoon: [shuttle], alishan: [shuttle, ['Forest Railway tickets', 'https://afrts.forest.gov.tw/']], kenting: [shuttle], taroko: [['Hualien Travel', 'https://tour-hualien.hl.gov.tw/en/'], ['Trail and forest alerts', 'https://hike.taiwan.gov.tw/']], gaomei: [], foguangshan: [], loveriver: [['Kaohsiung Metro', 'https://www.krtc.com.tw/eng/']], dragontiger: [['Kaohsiung Metro', 'https://www.krtc.com.tw/eng/']] };
