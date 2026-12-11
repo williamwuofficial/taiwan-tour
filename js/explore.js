@@ -4,7 +4,7 @@ import { icons, icon, spinParts, thumbnails, glyphs, vehicles, train, hsr, hsrCa
 import { places } from './places.js?v=5';
 import { details, tw } from './details.js?v=7';
 import { maps, mapUrl, local, more, extras, all } from './travel.js?v=9';
-import { url, best, photo, credit } from './photos.js?v=7';
+import { url, best, photo, credit } from './photos.js?v=8';
 import { scenes } from './tour/meta.js';
 
 const $ = (s) => document.querySelector(s), canvas = $('#map');

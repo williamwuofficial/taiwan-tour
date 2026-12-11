@@ -186,6 +186,38 @@ const P = {
   yuli3: {"p": "4/48/Sunrise_In_Route_193_(233990599).jpeg", "w": 2000, "h": 1334, "by": "Cho Hsun Lu", "lic": "CC BY 3.0", "alt": "Sunrise over the rice on Route 193"},
   yuli4: {"p": "d/df/%E7%8E%89%E9%87%8C%E8%B5%A4%E7%A7%91%E5%B1%B1_%E5%B0%8F%E7%91%9E%E5%A3%AB%E8%BE%B2%E5%A0%B4_2020-08-06.jpg", "w": 4160, "h": 3120, "by": "Foxy1219", "lic": "CC BY-SA 4.0", "alt": "Daylilies on Chikeshan"},
   yuli5: {"p": "0/0d/Yuli_looking_north_from_Liushishi_Mountain_on_25_August_2008.jpg", "w": 3872, "h": 2592, "by": "Li-Ji", "lic": "CC BY 2.0", "alt": "The valley, looking north towards Yuli"},
+  food_beefnoodle: {"p": "f/f2/Yong_Kang_Beef_Noodle_1.jpg", "w": 2048, "h": 1536, "by": "Minghong", "lic": "CC BY-SA 4.0", "alt": "Beef noodle soup in Taipei"},
+  food_xlb: {"p": "9/98/Din_Tai_Fung_XiaoLongBao_2019.jpg", "w": 2736, "h": 1824, "by": "Wpcpey", "lic": "CC BY 4.0", "alt": "Xiaolongbao at Din Tai Fung"},
+  food_pepperbun: {"p": "8/81/Hujiao_bing_Taipei.jpg", "w": 2010, "h": 1508, "by": "KQuhen", "lic": "CC BY-SA 4.0", "alt": "A pepper bun, fresh from the oven"},
+  food_taroball: {"p": "9/97/Lai_A-Po_Taro_Balls_Jiufen_taro_balls.jpg", "w": 1965, "h": 1474, "by": "KQuhen", "lic": "CC BY-SA 4.0", "alt": "Taro balls in Jiufen"},
+  food_agei: {"p": "f/f4/Cuisine_in_Taiwan_2.jpg", "w": 2592, "h": 1944, "by": "Pauloleong2002", "lic": "CC BY-SA 4.0", "alt": "A-gei"},
+  food_ironegg: {"p": "a/a0/Iron_Eggs_clone_compared_to_a_5_minutes_coocked_and_peeled_chicken_egg_IMG_0263.jpg", "w": 1704, "h": 1386, "by": "Hans Haase", "lic": "CC BY-SA 4.0", "alt": "Iron eggs beside an ordinary boiled egg"},
+  food_ricenoodle: {"p": "3/32/%E8%B2%A2%E4%B8%B8%E7%B1%B3%E7%B2%89%E6%B9%AF.jpg", "w": 1600, "h": 1200, "by": "Mingwangx at Chinese Wikipedia", "lic": "CC BY-SA 3.0", "alt": "Rice noodles with pork balls"},
+  food_leicha: {"p": "c/c3/Lei_cha_at_Beipu,_Taiwan_2023-04-09.jpg", "w": 2508, "h": 1672, "by": "總統府", "lic": "CC BY 2.0", "alt": "Grinding lei cha in Beipu"},
+  food_scallion: {"p": "3/3a/Spring_onion_pancake_2013.JPG", "w": 3456, "h": 2592, "by": "Howard61313", "lic": "GFDL", "alt": "Scallion pancake"},
+  food_bubbletea: {"p": "a/a3/50_Lan_Bubble_Tea's_Bubbles_20061226.jpg", "w": 2832, "h": 2128, "by": "Toby Oxborrow", "lic": "CC BY-SA 2.0", "alt": "Bubble tea"},
+  food_suncake: {"p": "c/c5/Baking_suncake_at_the_culinary_class_in_Baozhong_Junior_High_School_20130301.jpg", "w": 3872, "h": 2592, "by": "褒忠國中 雲端網", "lic": "CC BY 2.0", "alt": "Sun cakes, before baking"},
+  food_bawan: {"p": "0/0e/Close-up_of_Bawan_in_bowl_at_table,_Beimenkou_Bawan_restaurant.jpg", "w": 3264, "h": 2448, "by": "Kenming Wang", "lic": "CC BY-SA 2.0", "alt": "Bawan in Changhua"},
+  food_turkeyrice: {"p": "7/75/Chiayi_turkey_pilaf.jpg", "w": 4608, "h": 3456, "by": "Neville Wang", "lic": "CC BY-SA 4.0", "alt": "Chiayi turkey rice"},
+  food_oolong: {"p": "8/8b/Oolong_tea_leaves_-_character_for_tea_in_Chinese.jpg", "w": 2439, "h": 1833, "by": "Toby Oxborrow", "lic": "CC BY-SA 2.0", "alt": "Oolong tea leaves"},
+  food_beefsoup: {"p": "0/0f/16-%E5%8F%B0%E5%8D%97%E6%97%A9%E9%A4%90%E5%9C%8B%E8%8F%AF%E8%A1%97%E9%98%BF%E6%9D%91%E7%89%9B%E8%82%89%E6%B9%AF%EF%BC%8C%E5%8F%B0%E5%8D%97%E7%9C%9F%E5%A5%BD_(29484622036).jpg", "w": 5847, "h": 3903, "by": "Sinchen.Lin", "lic": "CC BY 2.0", "alt": "Beef soup for breakfast in Tainan"},
+  food_danzai: {"p": "7/71/Tan_Tsai_Noodle_of_Tu_Hsiao_Yue_2015.jpg", "w": 2112, "h": 1408, "by": "Wpcpey", "lic": "CC BY 4.0", "alt": "Danzai noodles at Du Hsiao Yueh"},
+  food_coffin: {"p": "e/e1/Coffin_bread_-_Tainan,_Taiwan_(2017).jpg", "w": 4416, "h": 2944, "by": "Riblet15", "lic": "CC BY-SA 4.0", "alt": "Coffin bread in Tainan"},
+  food_milkfish: {"p": "8/84/%E8%87%BA%E5%8D%97%E9%A3%B2%E9%A3%9F_%E8%99%B1%E7%9B%AE%E9%AD%9A%E9%B9%B9%E7%B2%A5.jpg", "w": 2048, "h": 1536, "by": "Sin-siōng", "lic": "CC BY-SA 4.0", "alt": "Milkfish rice soup"},
+  food_wagui: {"p": "b/b5/Food_%E7%A2%97%E7%B2%BF,_%E6%9E%97%E5%AE%B6%E9%BA%BB%E8%B1%86%E7%A2%97%E7%B2%BF,_%E9%BA%BB%E8%B1%86%E7%A2%97%E7%B2%BF,_%E5%85%89%E8%8F%AF%E5%A4%9C%E5%B8%82,_%E9%AB%98%E9%9B%84_(15746049501).jpg", "w": 3264, "h": 2448, "by": "bryan...", "lic": "CC BY-SA 2.0", "alt": "Wa-gui"},
+  food_porkknuckle: {"p": "d/d7/%E8%90%AC%E5%B7%92%E8%B1%AC%E8%85%B3_(4434285909).jpg", "w": 2144, "h": 1424, "by": "Johnson Wang", "lic": "CC BY-SA 2.0", "alt": "Wanluan pork knuckle"},
+  food_bianshi: {"p": "c/c6/Wonton_soup_at_65_Huguosi_St_(20211221172925).jpg", "w": 4032, "h": 2688, "by": "N509FZ", "lic": "CC BY-SA 4.0", "alt": "Wonton soup"},
+  food_mochi: {"p": "0/0a/Handmade_mochi.jpg", "w": 4000, "h": 3000, "by": "Fumikas Sagisavas", "lic": "CC0", "alt": "Mochi"},
+  food_lunchbox: {"p": "6/6c/%E6%82%9F%E9%A5%95%E6%B1%A0%E4%B8%8A%E9%A3%AF%E5%8C%85_%E9%9B%9E%E8%85%BF%E9%A3%AF%E5%8C%85_20170414.jpg", "w": 3648, "h": 2056, "by": "王新漢", "lic": "CC BY-SA 4.0", "alt": "A Chishang lunch box"},
+  food_sugarapple: {"p": "2/27/Sugar-apples_4,_Taitung_County,_Dec_06.JPG", "w": 1600, "h": 1200, "by": "Sengkang", "lic": "CC BY-SA 3.0", "alt": "Sugar apples in Taitung"},
+  food_cinavu: {"p": "8/8b/%E6%8E%92%E7%81%A3%E6%97%8F%E9%A3%B2%E9%A3%9F_%E5%8C%97%E8%91%89%E9%83%A8%E8%90%BD%E5%90%89%E6%8B%BF%E5%AF%8C-01.jpg", "w": 2048, "h": 1536, "by": "Sin-siōng", "lic": "CC BY-SA 4.0", "alt": "Cinavu, wrapped in leaves"},
+  food_luroufan: {"p": "b/b9/Braised_Pork_Rice_Bowl_-_Noodles_Street_2025-10-15.jpg", "w": 8160, "h": 6144, "by": "Andy Li", "lic": "CC0", "alt": "Braised pork rice"},
+  food_stinkytofu: {"p": "5/56/Close-up_of_Taiwanese_stinky_tofu_in_Yingge,_New_Taipei.jpg", "w": 2592, "h": 1936, "by": "Meng Weng Wong", "lic": "CC BY 2.0", "alt": "Stinky tofu"},
+  food_oyster: {"p": "f/fa/Oyster_omelette,_Taipei,_Taiwan._(8447333000)_(2).jpg", "w": 3264, "h": 2448, "by": "istolethetv", "lic": "CC BY 2.0", "alt": "Oyster omelette"},
+  food_guabao: {"p": "d/df/Gua_bao_a_Val%C3%A8ncia._%E5%88%88%E5%8C%85.jpg", "w": 4608, "h": 3456, "by": "Francesc Fort", "lic": "CC BY-SA 4.0", "alt": "Gua bao"},
+  food_shavedice: {"p": "0/0d/Mango_shaved_ice_Yancheng_Kaohsiung.jpg", "w": 1600, "h": 1200, "by": "OnMyWayTo", "lic": "CC BY-SA 2.0", "alt": "Mango shaved ice in Kaohsiung"},
+  food_danbing: {"p": "7/77/Danbing_(%E8%9B%8B%E9%A4%85),_Utrecht_(2023)_02.jpg", "w": 4032, "h": 2268, "by": "Donald Trung Quoc Don", "lic": "CC BY-SA 4.0", "alt": "Dan bing"},
+  food_soymilk: {"p": "d/d2/Taipei_breakfast_with_fresh_soymilk_20071023.jpg", "w": 2848, "h": 2136, "by": "Yun Huang Yong", "lic": "CC BY 2.0", "alt": "Soy milk and youtiao"},
 };
 const CC = (l) => { if (l === 'CC0') return 'https://creativecommons.org/publicdomain/zero/1.0/'; const m = l.match(/^CC (BY(?:-SA)?) ([\d.]+)(?: (\w\w))?/); return m && `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3] + '/' : ''}`; };
 const TH = [330, 500, 960, 1280, 1920, 3840];
@@ -196,4 +228,4 @@ export const best = (k, w) => { const p = P[k], s = TH.find((t) => t >= w * 0.95
 export const page = (k) => 'https://commons.wikimedia.org/wiki/File:' + P[k].p.split('/').pop();
 export const photo = (k) => P[k];
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-export const credit = (k) => { const p = P[k], u = CC(p.lic); return `Photo: <a href="${page(k)}" target="_blank" rel="noopener">${esc(p.by)}</a>${u ? `, <a href="${u}" target="_blank" rel="noopener license">${p.lic}</a>` : p.lic === 'Public domain' ? ', public domain' : ', via Wikimedia Commons'}`; };
+export const credit = (k) => { const p = P[k], u = CC(p.lic); return `Photo: <a href="${page(k)}" target="_blank" rel="noopener">${esc(p.by)}</a>${u ? `, <a href="${u}" target="_blank" rel="noopener license">${p.lic}</a>` : p.lic === 'Public domain' ? ', public domain' : p.lic ? `, ${esc(p.lic)}` : ', via Wikimedia Commons'}`; };

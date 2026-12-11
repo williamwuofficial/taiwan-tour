@@ -1,0 +1,45 @@
+// What to eat, region by region. Each dish: [photo key, characters, pinyin, English name, what it is, [map place id, label] or null].
+export const regions = [
+  { h: 'North', sub: 'Taipei, the hill towns and Yilan', items: [
+    ['food_beefnoodle', '牛肉麵', 'niúròu miàn', 'Beef noodle soup', 'Taiwan’s national dish: slow-braised beef shank in a dark, spiced broth with thick noodles. Taipei has held festivals in its honour.', ['taipei101', 'Taipei']],
+    ['food_xlb', '小籠包', 'xiǎolóngbāo', 'Soup dumplings', 'Eighteen folds, and hot soup inside. Din Tai Fung began as an oil shop on Xinyi Road. Nibble a hole first, or burn your tongue.', ['taipei101', 'Taipei 101']],
+    ['food_pepperbun', '胡椒餅', 'hújiāo bǐng', 'Pepper bun', 'Peppery pork and spring onion, baked against the wall of a clay oven. Queue for it at the gate of Raohe night market.', ['raohe', 'Raohe Night Market']],
+    ['food_taroball', '芋圓', 'yùyuán', 'Taro balls', 'Chewy balls of taro and sweet potato, served over shaved ice or in warm syrup, with a view of the sea.', ['jiufen', 'Jiufen']],
+    ['food_agei', '阿給', 'ā gěi', 'A-gei', 'Fried tofu stuffed with glass noodles and sealed with fish paste, in sweet chilli sauce. The name comes from the Japanese for fried tofu.', ['tamsui', 'Tamsui']],
+    ['food_ironegg', '鐵蛋', 'tiě dàn', 'Iron eggs', 'Eggs stewed and air-dried, again and again, until they are black, small and chewy. Sold in bags on Tamsui Old Street.', ['tamsui', 'Tamsui']],
+    ['food_ricenoodle', '米粉 · 貢丸', 'mǐfěn · gòngwán', 'Rice noodles and pork balls', 'Hsinchu’s strong autumn wind dries the finest rice noodles. Its bouncy pork balls go in the same bowl.', null],
+    ['food_leicha', '擂茶', 'léichá', 'Lei cha', 'Hakka “pounded tea”: grind tea, sesame and nuts in a bowl, then add hot water. Try it yourself in the old street at Beipu.', null],
+    ['food_scallion', '三星蔥油餅', 'Sānxīng cōngyóubǐng', 'Scallion pancake', 'Flaky, layered and full of spring onions from Sanxing, in Yilan, where the cold river water grows them long and sweet.', ['jiaoxi', 'Jiaoxi']],
+  ] },
+  { h: 'Central', sub: 'Taichung, Changhua, Chiayi and the mountains', items: [
+    ['food_bubbletea', '珍珠奶茶', 'zhēnzhū nǎichá', 'Bubble tea', 'Black tea, milk and tapioca pearls. Two tea houses, Chun Shui Tang in Taichung and Hanlin in Tainan, both say they invented it.', ['taichung', 'Taichung']],
+    ['food_suncake', '太陽餅', 'tàiyáng bǐng', 'Sun cake', 'Flaky pastry around a thin layer of malt sugar. Taichung’s souvenir. Eat it over a plate, as it goes everywhere.', ['taichung', 'Taichung']],
+    ['food_bawan', '肉圓', 'ròuyuán', 'Bawan', 'A big translucent dumpling of sweet potato starch around pork and bamboo shoots, in a sweet red sauce. Changhua fries them.', ['baguashan', 'Changhua']],
+    ['food_turkeyrice', '火雞肉飯', 'huǒjī ròu fàn', 'Turkey rice', 'Shredded turkey over rice, with its juices and fried shallots. Chiayi’s pride, cheap and best at lunch.', ['alishan', 'Chiayi, on the way to Alishan']],
+    ['food_oolong', '高山茶', 'gāoshān chá', 'High-mountain oolong', 'Grown above 1,000 metres around Alishan, Lishan and Shanlinxi, where the cold makes the leaves sweet. Teahouses let you taste before you buy.', ['alishan', 'Alishan']],
+  ] },
+  { h: 'South', sub: 'Tainan, Kaohsiung and Pingtung', note: 'Tainan is Taiwan’s food capital, and its food is sweeter than the north’s.', items: [
+    ['food_beefsoup', '牛肉湯', 'niúròu tāng', 'Beef soup', 'Raw slices of that morning’s beef, cooked in the bowl by boiling broth. Tainan eats it at dawn, with rice.', ['tainan', 'Tainan']],
+    ['food_danzai', '擔仔麵', 'dànzǎi miàn', 'Danzai noodles', 'A small bowl of noodles with a shrimp and pork sauce, first sold by a fisherman in the off season in 1895.', ['tainan', 'Tainan']],
+    ['food_coffin', '棺材板', 'guāncai bǎn', 'Coffin bread', 'A thick slice of fried toast, hollowed out and filled with creamy chicken and seafood. Created at Kangle Market.', ['tainan', 'Tainan']],
+    ['food_milkfish', '虱目魚', 'shīmù yú', 'Milkfish', 'Tainan’s fish, farmed in ponds along the coast. Have the belly in a clear soup or with rice porridge for breakfast.', ['sicao', 'Sicao, by the fish ponds']],
+    ['food_wagui', '碗粿', 'wǎnguǒ', 'Wa-gui', 'A savoury rice pudding steamed in its bowl, with pork, egg and mushroom hidden inside. Eat it with a bamboo knife.', ['tainan', 'Tainan']],
+    ['food_porkknuckle', '萬巒豬腳', 'Wànluán zhūjiǎo', 'Wanluan pork knuckle', 'Boiled, then chilled, so the skin is springy and the meat soft. Dip it in garlic sauce. A day trip from Kaohsiung, into Pingtung.', null],
+  ] },
+  { h: 'East', sub: 'Hualien and Taitung', items: [
+    ['food_bianshi', '扁食', 'biǎnshí', 'Hualien wontons', 'Hualien calls wontons bianshi. Thin skins, a lot of pork, a clear broth with celery. A late-night favourite.', ['qixingtan', 'Hualien']],
+    ['food_mochi', '麻糬', 'máshǔ', 'Mochi', 'Hualien’s souvenir: soft rice cakes filled with red bean, peanut, sesame or taro. Buy them fresh, they only keep a few days.', ['qixingtan', 'Hualien']],
+    ['food_lunchbox', '池上便當', 'Chíshàng biàndāng', 'Chishang lunch box', 'Rice from Chishang’s fields, a fried chicken leg or pork chop, and pickles, packed in a wooden box. Sold at the station.', ['chishang', 'Chishang']],
+    ['food_sugarapple', '釋迦', 'shìjiā', 'Sugar apple', 'Taitung grows most of Taiwan’s. Soft, creamy and very sweet. Named after the Buddha, for the bumps that look like his hair.', ['duoliang', 'Taitung']],
+    ['food_cinavu', '吉拿富', 'jínáfù', 'Cinavu', 'A Paiwan dish: millet and pork wrapped in leaves and steamed. Look for Indigenous food on the coast south of Taitung.', ['duoliang', 'Taitung']],
+  ] },
+  { h: 'Everywhere', sub: 'Night markets and breakfast shops', items: [
+    ['food_luroufan', '滷肉飯', 'lǔròu fàn', 'Braised pork rice', 'Minced fatty pork stewed in soy and spice over rice. The cheapest good meal in Taiwan, and the first to try.', null],
+    ['food_stinkytofu', '臭豆腐', 'chòu dòufu', 'Stinky tofu', 'Fermented, then fried until crisp and served with pickled cabbage and chilli. You smell it long before you see it. It tastes far milder.', null],
+    ['food_oyster', '蚵仔煎', 'ô-á-tsian, in Taiwanese', 'Oyster omelette', 'Small oysters, egg and greens, bound with sweet potato starch and covered in sweet-sour sauce. Everyone orders it by its Taiwanese name.', null],
+    ['food_guabao', '刈包', 'guàbāo', 'Gua bao', 'A folded steamed bun with braised pork belly, pickled mustard greens, coriander and peanut powder.', null],
+    ['food_shavedice', '芒果冰', 'mángguǒ bīng', 'Mango shaved ice', 'A mountain of fine ice under fresh mango and condensed milk. May to September, when the mangoes are ripe.', null],
+    ['food_danbing', '蛋餅', 'dànbǐng', 'Egg crepe', 'A soft wrap rolled around egg, often with cheese, bacon or corn. Breakfast shops make it to order.', null],
+    ['food_soymilk', '豆漿 · 油條', 'dòujiāng · yóutiáo', 'Soy milk and fried dough', 'Hot or cold soy milk, sweet or salty, with crisp fried dough sticks. Breakfast shops open around 5 am.', null],
+  ] },
+];
