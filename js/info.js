@@ -1,4 +1,4 @@
-import { info, all } from './travel.js?v=8';
+import { info, all } from './travel.js?v=9';
 import { url, photo, credit } from './photos.js?v=3';
 const ext = 'target="_blank" rel="noopener"', P = 'duoliang22', host = (u) => new URL(u).hostname.replace(/^www\./, '');
 const im = document.querySelector('#hero img'); im.srcset = [1280, 1920, 3840].map((w) => `${url(P, w)} ${w}w`).join(', '); im.sizes = '100vw'; im.src = url(P, 1920); im.alt = photo(P).alt; document.querySelector('#hero small').innerHTML = credit(P);

@@ -1,10 +1,10 @@
 import { T, Kit, col, mix, clamp, lerp, smooth, M } from './core.js';
 import { nz } from './cine.js';
-import { icons, icon, spinParts, thumbnails, glyphs, vehicles, train, hsr, hsrCar } from './models.js?v=6';
-import { places } from './places.js?v=4';
-import { details, tw } from './details.js?v=6';
-import { maps, mapUrl, local, more, extras, all } from './travel.js?v=8';
-import { url, best, photo, credit } from './photos.js?v=6';
+import { icons, icon, spinParts, thumbnails, glyphs, vehicles, train, hsr, hsrCar } from './models.js?v=7';
+import { places } from './places.js?v=5';
+import { details, tw } from './details.js?v=7';
+import { maps, mapUrl, local, more, extras, all } from './travel.js?v=9';
+import { url, best, photo, credit } from './photos.js?v=7';
 import { scenes } from './tour/meta.js';
 
 const $ = (s) => document.querySelector(s), canvas = $('#map');

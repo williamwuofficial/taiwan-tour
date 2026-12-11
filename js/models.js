@@ -141,6 +141,69 @@ export function turbine(k) { k.cyl(0.32, 9, '#f5f6f6', 0, 0, 0, { rt: 0.16 }); k
 export function turbineBlades() { const k = new Kit(); for (let i = 0; i < 3; i++) k.at(0, 0, 0, 0, () => k.geo(new T.CylinderGeometry(0.06, 0.26, 4.6, 6), '#fafafa', { y: 2.3, s: [1, 1, 0.35] }), 1, 0, i * 2 * pi / 3); k.ball(0.3, '#e5e8e8', 0, 0, 0); const g = k.build(); g.userData.spin = 1.5; return g; }
 export function gaomei(k, root) { k.cyl(5.6, 0.25, '#c8b78f', 0, 0, 0, { seg: 40 }); k.cyl(4.2, 0.06, '#8fc6d0', 0.8, 0.23, 1.2, { seg: 30 }); for (let i = 0; i < 12; i++) k.box(0.35, 0.1, 1, '#a9825a', -4.6 + i * 0.8, 0.5, 2.2 - Math.sin(i * 0.4)); const add = (x, z, s) => { k.at(x, 0.2, z, 0.3, () => turbine(k), s); const b = turbineBlades(); b.position.set(x + 0.2 * s, 0.2 + 9.1 * s, z + 0.65 * s); b.rotation.y = 0.3; b.scale.setScalar(s); root.add(b); }; add(-1.8, -1.6, 0.85); add(2.6, -2.6, 0.65); for (let i = 0; i < 18; i++) k.cone(0.08, 0.7, '#7fa653', -3.5 + (i * 37 % 13) * 0.22, 0.2, 3.2 + (i * 17 % 7) * 0.25, { seg: 4 }); return k; }
 export function tainan(k) { const B = '#b4543a'; k.box(8, 1.6, 6, B); for (let i = 0; i < 9; i++) for (const z of [3, -3]) k.box(0.55, 0.4, 0.3, '#a14630', -4 + i, 1.6, z * 0.97); k.box(5, 1.3, 3.4, '#c26244', 0.6, 1.6, -0.6); k.cyl(0.9, 4.4, '#f2ece0', -1.4, 2.5, -0.8, { seg: 8, rt: 0.8 }); k.cyl(1.1, 0.25, '#e7dfd0', -1.4, 6.8, -0.8, { seg: 8 }); k.cyl(0.7, 0.8, '#cfe3ee', -1.4, 7, -0.8, { seg: 8 }); k.cone(1.15, 1.2, '#c23a2c', -1.4, 7.8, -0.8, { seg: 8 }); k.box(3, 1.2, 2.2, '#f0e6d4', 1.6, 2.9, -0.8); k.roof({ w: 3.8, d: 3, rw: 2.6, rd: 0.1, h: 1, y: 4.1, x: 1.6, z: -0.8, up: 0.3, color: '#c8622e' }); for (let i = 0; i < 7; i++) k.tube([[4.2, 4.4 - i * 0.1, 1.5 + i * 0.2 - 0.6], [4.15, 2.2, -2 + i * 0.75], [4.3, 0, -2.4 + i * 0.9]], 0.13, '#8a7256'); for (const [x, y, z, r] of [[4.3, 5.2, 0, 1.7], [3.4, 5, 1.4, 1.2], [4.8, 4.9, -1.5, 1.3]]) k.rock(r, '#4b8a4a', x, y, z); return k; }
+// Changhua: the bronze-black Buddha on its drum, up a flight of steps
+export function baguashan(k) {
+  const G = '#85735f', D = '#6b5c4d', S = '#d9d3c6', HAIR = '#2f2a28';
+  k.cyl(5.6, 0.4, '#7fa455', 0, 0, 0, { seg: 48 }); k.cyl(4.3, 0.35, S, 0, 0.4, -0.4, { seg: 8, ry: pi / 8 }); k.cyl(3.7, 0.35, '#e8e3d8', 0, 0.75, -0.4, { seg: 8, ry: pi / 8 });
+  for (let i = 0; i < 5; i++) k.box(2.4, 0.22 * (5 - i), 0.4, '#efeae0', 0, 0.1, 3.4 + i * 0.4);
+  for (const s of [1, -1]) k.at(s * 2.1, 0.4, 4.1, 0, () => { k.box(0.8, 0.5, 0.9, S); k.ball(0.4, '#b9b3a6', 0, 0.85, 0, { s: [0.9, 1, 1.1] }); k.ball(0.36, '#c6c0b3', 0, 1.35, 0.2); k.ball(0.2, '#b9b3a6', 0, 1.25, 0.48); });
+  for (const s of [1, -1]) for (const z of [0.6, -1.8]) k.at(s * 4.6, 0.4, z, 0, () => { k.cyl(0.16, 2.6, '#b8b0a0', 0, 0, 0, { rt: 0.11, seg: 8 }); for (let i = 0; i < 7; i++) { const a = i / 7 * 2 * pi; k.tube([[0, 2.6, 0], [Math.cos(a) * 0.6, 3, Math.sin(a) * 0.6], [Math.cos(a) * 1.15, 2.5, Math.sin(a) * 1.15]], 0.11, i % 2 ? '#3f7d3a' : '#56964a'); } });
+  k.at(0, 1.1, -0.4, 0, () => {
+    k.cyl(2.75, 0.9, '#b9a88c', 0, 0, 0, { seg: 32 }); k.cyl(2.95, 0.18, '#d6cbb2', 0, 0.85, 0, { seg: 32 });
+    for (let i = 0; i < 16; i++) { const a = i / 16 * 2 * pi; k.ball(0.55, i % 2 ? '#75675b' : '#847465', Math.cos(a) * 2.3, 1.3, Math.sin(a) * 2.3, { s: [0.8, 0.9, 0.8] }); }
+    k.ball(1, G, 0, 1.95, 0.2, { s: [2.25, 0.6, 1.45] }); for (const s of [1, -1]) k.ball(0.6, G, s * 1.7, 1.95, 0.8, { s: [1.2, 0.75, 1] });
+    k.ball(1.3, G, 0, 3.35, 0, { s: [1.02, 1.2, 0.78] }); for (const s of [1, -1]) { k.tube([[s * 1.15, 4.2, 0], [s * 1.7, 3.2, 0.2], [s * 1.2, 2.45, 0.95], [s * 0.25, 2.45, 1.25]], 0.38, D); k.ball(0.15, G, s * 0.84, 5.5, 0, { s: [0.5, 2.3, 0.8] }); k.tube([[s * 0.5, 4.5, 0.75], [s * 0.35, 3.6, 1.08], [0, 3.1, 1.12]], 0.09, '#85766a'); }
+    k.ball(0.38, G, 0, 2.5, 1.25); k.cyl(0.45, 0.5, G, 0, 4.5, 0); k.ball(0.88, G, 0, 5.5, 0.05, { s: [0.94, 1.1, 0.95] });
+    k.ball(0.84, HAIR, 0, 5.82, -0.1, { s: [1.04, 0.85, 1] }); for (let j = 0; j < 4; j++) for (let i = 0; i < 12 - j * 2; i++) { const a = i / (12 - j * 2) * 2 * pi + j, f = j * 0.36; k.ball(0.13, HAIR, Math.cos(a) * Math.cos(f) * 0.84, 5.92 + Math.sin(f) * 0.72, -0.1 + Math.sin(a) * Math.cos(f) * 0.8, { seg: 7, vseg: 6 }); } k.ball(0.34, HAIR, 0, 6.6, -0.08);
+    k.ball(0.08, '#ffe6a6', 0, 5.72, 0.88, { glow: 1.6 }); for (const s of [1, -1]) k.ball(0.12, '#29221e', s * 0.3, 5.5, 0.82, { s: [1.4, 0.3, 0.6] }); k.ball(0.11, D, 0, 5.32, 0.92); k.ball(0.15, '#33291f', 0, 5.03, 0.83, { s: [1.3, 0.32, 0.5] });
+  }); return k;
+}
+// Jiaoxi: an outdoor pool in river stone, a cypress shelter, a bamboo spout and plenty of steam
+export function jiaoxi(k) {
+  const W = '#8a5a35', W2 = '#a8744a'; k.cyl(5.4, 0.45, '#8c7f6c', 0, 0, 0, { seg: 48 }); k.cyl(3.5, 0.12, '#3fb6ae', 0.4, 0.45, 0.8, { seg: 48 }); k.cyl(2.4, 0.04, '#7fdcd0', 0.4, 0.56, 0.8, { seg: 40 });
+  for (let i = 0; i < 26; i++) { const a = i / 26 * 2 * pi, r = 3.55 + (i % 3) * 0.12; k.rock(0.48 + (i * 7 % 4) * 0.08, ['#77726a', '#948d82', '#625d57', '#a59d90'][i % 4], 0.4 + Math.cos(a) * r, 0.6, 0.8 + Math.sin(a) * r, { s: [1, 0.75, 1] }); }
+  // shelter with a red noren
+  for (const x of [-2.4, 2.4]) for (const z of [-4.1, -2.4]) k.box(0.3, 3.4, 0.3, W, x, 0.45, z); k.box(5.4, 0.28, 2.2, W2, 0, 0.45, -3.3); k.box(5, 2.6, 0.15, '#c99b68', 0, 0.7, -4.1); for (let i = 0; i < 9; i++) k.box(0.08, 2.6, 0.06, W, -2.2 + i * 0.55, 0.7, -4);
+  k.roof({ w: 7, d: 4, rw: 5.4, rd: 0, h: 1.5, y: 3.75, up: 0.2, color: '#4c565c', trim: W, cols: 18 });
+  for (let i = 0; i < 4; i++) { const x = -1.8 + i * 1.2; k.box(1.08, 1.05, 0.08, '#b5352a', x, 2.65, -2.2); k.torus(0.26, 0.05, '#fff4e0', x, 3.1, -2.14, { seg: 20 }); for (let j = -1; j < 2; j++) k.box(0.05, 0.36, 0.05, '#fff4e0', x + j * 0.15, 3.05, -2.13); }
+  // bamboo spout
+  k.cyl(0.14, 1.9, '#8aa04a', -3.1, 0.45, -0.9, { seg: 8 }); k.beam([-3.4, 2.15, -1.1], [-1.6, 1.75, -0.2], 0.16, '#a3b85c'); k.tube([[-1.6, 1.75, -0.2], [-1.4, 1.5, -0.1], [-1.35, 0.55, -0.05]], 0.1, '#bff0ee'); k.torus(0.4, 0.05, '#e9fffb', -1.35, 0.62, -0.05, { rx: pi / 2 });
+  // bucket, stool and a yuzu or three
+  k.cyl(0.5, 0.65, W2, 3.9, 0.45, -1.9, { rt: 0.58 }); for (const y of [0.55, 0.9]) k.torus(0.56, 0.04, '#d9a23a', 3.9, y, -1.9, { rx: pi / 2 }); for (const [x, z] of [[1.6, 1.6], [2.1, 0.9], [0.4, 2.3]]) k.ball(0.24, '#f2a33a', x, 0.72, z);
+  for (let i = 0; i < 6; i++) { const a = i * 1.1, x = 0.4 + Math.cos(a) * 1.6, z = 0.8 + Math.sin(a) * 1.5; k.tube([[x, 0.9, z], [x + 0.3, 1.5, z], [x - 0.25, 2.1, z], [x + 0.15, 2.7 + i % 2 * 0.5, z]], 0.1, '#ffffff', { glow: 0.95 }); }
+  for (const [x, z] of [[-4.3, -2.6], [4.4, -3]]) for (let i = 0; i < 3; i++) { k.cyl(0.11, 3.2 - i * 0.5, '#7f9a45', x + i * 0.3, 0.4, z + (i % 2) * 0.4, { seg: 7 }); k.ball(0.5, i % 2 ? '#63a64b' : '#4c8f3f', x + i * 0.3, 3.3 - i * 0.5, z + (i % 2) * 0.4, { s: [0.8, 1, 0.8] }); }
+  return k;
+}
+// Monkey Mountain: one of its macaques on a lump of old coral
+export function macaque(k) {
+  const F = '#8d7a63', F2 = '#a08d74', SK = '#e0a08a';
+  k.rock(2.6, '#b9b09c', 0, 0.9, 0, { s: [1.2, 0.55, 1.05] }); k.rock(1.4, '#a59b88', -1.9, 0.5, 0.9); k.rock(1.2, '#c6bda9', 2, 0.4, 1); for (let i = 0; i < 14; i++) { const a = i * 2.4, r = 2.5 + (i % 3) * 0.35; k.rock(0.62 + (i % 3) * 0.15, ['#4c8f3f', '#63a64b', '#3f7d3a'][i % 3], Math.cos(a) * r, 0.5, Math.sin(a) * r - 0.4, { s: [1, 0.8, 1] }); }
+  k.at(0, 1.9, 0, 0, () => {
+    k.ball(1.5, F, 0, 1.35, -0.2, { s: [0.95, 1.15, 0.9] }); k.ball(1.05, '#cbb99b', 0, 1.2, 0.45, { s: [0.85, 1.1, 0.7] });
+    for (const s of [1, -1]) { k.ball(0.75, F2, s * 1.15, 0.55, 0.55, { s: [0.75, 0.75, 1.2] }); k.ball(0.35, SK, s * 1.15, 0.12, 1.5, { s: [0.8, 0.45, 1.3] }); k.tube([[s * 1.15, 2.3, -0.1], [s * 1.75, 1.5, 0.5], [s * 1.25, 0.9, 1.3], [s * 0.5, 1.25, 1.65]], 0.33, F); k.ball(0.33, SK, s * 0.38, 1.35, 1.68); }
+    k.ball(0.42, '#f2a33a', 0, 1.6, 1.85); k.tube([[0, 2, 1.85], [0.1, 2.15, 1.85]], 0.05, '#4d8b3f'); k.ball(0.2, '#63a64b', 0.25, 2.1, 1.85, { s: [1.3, 0.3, 0.7] });
+    k.tube([[0.3, 0.3, -1.3], [1.2, 0, -2], [2.1, 0.5, -1.8], [2.5, 1.5, -1.6]], 0.2, F);
+    k.ball(1.2, F, 0, 3.45, 0.1, { s: [1.05, 1, 0.95] }); k.ball(0.9, SK, 0, 3.35, 0.6, { s: [0.95, 0.9, 0.7] }); k.ball(0.55, '#eab39e', 0, 3, 1.05, { s: [1.05, 0.75, 0.8] });
+    k.ball(0.75, F2, 0, 4.05, 0.5, { s: [1.15, 0.5, 0.8] });
+    for (const s of [1, -1]) { k.ball(0.38, F, s * 1.25, 3.5, 0, { s: [0.5, 1, 0.9] }); k.ball(0.24, SK, s * 1.38, 3.5, 0.1, { s: [0.5, 1, 0.9] }); k.ball(0.2, '#fff8ea', s * 0.38, 3.55, 1.08, { s: [1, 1, 0.6] }); k.ball(0.14, '#2a1a12', s * 0.36, 3.55, 1.18); k.ball(0.045, '#ffffff', s * 0.36 + 0.06, 3.61, 1.31); k.ball(0.06, '#5a2f24', s * 0.13, 3.15, 1.47); k.ball(0.5, '#b7a68a', s * 0.95, 3.05, 0.45, { s: [0.6, 0.9, 0.7] }); }
+    k.tube([[-0.28, 2.85, 1.42], [0, 2.76, 1.5], [0.28, 2.85, 1.42]], 0.05, '#7a3a2e');
+  }, 1.15); return k;
+}
+// Yuli: the old railway bridge, now a bike path, crossing from one tectonic plate to the other
+export function plates(k) {
+  const slab = (s, top, lift) => k.at(0, lift, 0, 0, () => { const p = [[0.75, -3.6], [1.1, -2.4], [0.6, -1.2], [1.05, 0], [0.6, 1.3], [1.1, 2.4], [0.7, 3.6], [5.6, 3.6], [5.6, -3.6]].map(([x, z]) => [s * x, z]);
+    for (const [c, h, y] of [['#6b5140', 0.7, 0], ['#9a7756', 0.7, 0.7], ['#c29f6e', 0.4, 1.4], [top, 0.35, 1.8]]) k.shape(p, h, c, { rx: pi / 2, y: y + h }); });
+  slab(-1, '#7fb04e', 0); slab(1, '#d3c35a', 0.35); k.box(2.1, 0.15, 7, '#3f9fc4', 0, 0.3, 0); k.box(0.5, 0.06, 7, '#8fd6e6', 0.1, 0.45, 0);
+  for (let i = 0; i < 4; i++) { k.box(2.6, 0.08, 0.16, '#5f9340', -3.9, 2.15, 1.5 + i * 0.55); k.box(2.6, 0.08, 0.16, '#b5a43f', 3.9, 2.5, 1.5 + i * 0.55); }
+  for (const [x, z, h, y] of [[-4.6, -2.6, 2.2, 2.1], [-3.2, -3, 1.6, 2.1], [4.5, -2.6, 2.4, 2.4], [3.1, -2.9, 1.5, 2.4]]) k.cone(1.15, h, ['#3f7a4c', '#4f8f58'][h > 2 ? 0 : 1], x, y, z, { seg: 8 });
+  // deck and steel sides
+  const Y = 2.75; for (const x of [-2.4, 2.4]) k.box(0.6, 1, 1.9, '#d8d3c8', x, 1.9, 0); k.box(10.6, 0.22, 2, '#b98a5a', 0, Y, 0); k.box(10.6, 0.05, 0.12, '#f4efe0', 0, Y + 0.21, 0);
+  for (const z of [1.02, -1.02]) { for (const y of [Y - 0.12, Y + 0.95]) k.box(10.6, 0.14, 0.12, '#c8463a', 0, y, z); for (let i = 0; i <= 10; i++) k.box(0.12, 1.1, 0.1, '#c8463a', -5.2 + i * 1.04, Y - 0.1, z); }
+  // a bicycle, mid-crossing
+  k.at(0.1, Y + 0.27, 0, 0, () => { const C = '#1f6fc0', r = 0.72; for (const x of [-1.15, 1.15]) { k.torus(r, 0.1, '#22262b', x, r, 0, { seg: 28 }); for (let i = 0; i < 4; i++) { const a = i / 4 * pi; k.beam([x - Math.cos(a) * r, r - Math.sin(a) * r, 0], [x + Math.cos(a) * r, r + Math.sin(a) * r, 0], 0.025, '#c9ced4'); } }
+    for (const [a, b] of [[[-1.15, r, 0], [-0.1, 0.75, 0]], [[-1.15, r, 0], [-0.45, 1.75, 0]], [[-0.1, 0.75, 0], [-0.5, 1.95, 0]], [[-0.1, 0.75, 0], [0.8, 1.75, 0]], [[-0.45, 1.7, 0], [0.8, 1.75, 0]], [[1.15, r, 0], [0.72, 2.1, 0]]]) k.beam(a, b, 0.085, C); k.box(0.65, 0.14, 0.3, '#2b2420', -0.55, 1.95, 0); k.beam([0.72, 2.1, -0.45], [0.72, 2.1, 0.45], 0.07, '#2b2420'); k.box(0.5, 0.4, 0.6, '#d9b06a', 1.15, 1.75, 0); k.cyl(0.2, 0.2, '#22262b', -0.1, 0.65, 0, { rx: pi / 2 }); });
+  return k;
+}
 export function buddha(k) { const G = '#d9a13a'; k.cyl(3.4, 0.5, '#d8d2c4', 0, 0, 0, { seg: 24 }); k.cyl(2.8, 0.4, '#8f2f22', 0, 0.5, 0, { seg: 24 }); for (let i = 0; i < 16; i++) { const a = i / 16 * 2 * pi; k.ball(0.55, '#e8b651', Math.cos(a) * 2.35, 1.15, Math.sin(a) * 2.35, { s: [0.8, 0.9, 0.8], metal: true }); } const m = { metal: true }; k.ball(1, G, 0, 1.75, 0.2, { s: [2.3, 0.55, 1.4], ...m }); k.ball(0.55, G, 1.7, 1.75, 0.8, { s: [1.2, 0.7, 1], ...m }); k.ball(0.55, G, -1.7, 1.75, 0.8, { s: [1.2, 0.7, 1], ...m }); k.ball(1.25, G, 0, 3.1, 0, { s: [1, 1.15, 0.75], ...m }); for (const s of [1, -1]) { k.tube([[s * 1.1, 3.9, 0], [s * 1.65, 3, 0.2], [s * 1.2, 2.2, 0.9], [s * 0.25, 2.2, 1.2]], 0.36, G, m); k.ball(0.14, G, s * 0.78, 5.1, 0, { s: [0.5, 2.1, 0.8], ...m }); } k.ball(0.35, G, 0, 2.2, 1.2, m); k.cyl(0.4, 0.5, G, 0, 4.2, 0, m); k.ball(0.8, G, 0, 5.1, 0.05, { s: [0.92, 1.1, 0.95], ...m }); k.ball(0.76, '#2f3f5f', 0, 5.4, -0.08, { s: [1.04, 0.85, 1] }); k.ball(0.32, '#2f3f5f', 0, 6.05, -0.05); k.ball(0.06, '#fff3cf', 0, 5.3, 0.78, { glow: 2 }); for (const s of [1, -1]) { k.ball(0.11, '#7a5518', s * 0.28, 5.1, 0.72, { s: [1.3, 0.28, 0.6] }); } k.ball(0.1, '#b2812c', 0, 4.95, 0.82); k.ball(0.14, '#a5402c', 0, 4.68, 0.72, { s: [1.3, 0.35, 0.5] }); k.torus(1.7, 0.09, '#f2cf73', 0, 5, -0.5, { metal: true, seg: 40 }); return k; }
 export function loveBoat(k) { k.cyl(5, 0.2, '#234e78', 0, 0, 0, { seg: 40 }); k.at(0, 0.1, 0.4, 0, () => boat(k, { c: '#f7f3ee', roof: '#e2557a', l: 6.5, glow: 1.3 }), 1.1); const pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40 * 2 * pi; pts.push([1.6 * Math.sin(t) ** 3 * 1.1, 5 + 0.11 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)), -0.6]); } k.tube(pts, 0.17, '#ff4f7d', { glow: 1.6, seg: 120 }); k.cyl(0.08, 3.2, '#ddd', 0, 0, -0.7); return k; }
 export function lighthouse(k) { k.cyl(4.4, 0.8, '#6ba04f', 0, 0, 0, { seg: 30, rt: 4 }); k.rock(1.3, '#6d675f', -3.4, 0.2, 2.2); k.rock(1, '#6d675f', 3.5, 0.1, 2); k.cyl(3, 1, WHITE, 0, 0.8, 0, { seg: 24 }); for (let i = 0; i < 24; i++) { const a = i / 24 * 2 * pi; k.box(0.4, 0.35, 0.4, '#fff', Math.cos(a) * 2.9, 1.8, Math.sin(a) * 2.9, { ry: -a }); } k.cyl(1.15, 6, '#fbfaf6', 0, 1.5, 0, { seg: 24, rt: 0.8 }); k.cyl(1.2, 0.25, '#2b2d31', 0, 7.5, 0); k.torus(1.15, 0.05, '#2b2d31', 0, 8.2, 0, { rx: pi / 2 }); for (let i = 0; i < 10; i++) { const a = i / 10 * 2 * pi; k.cyl(0.03, 0.5, '#2b2d31', Math.cos(a) * 1.15, 7.7, Math.sin(a) * 1.15, { seg: 4 }); } k.cyl(0.62, 1, '#fff2c0', 0, 7.75, 0, { glow: 1.8 }); k.cone(0.95, 0.9, '#2b2d31', 0, 8.75, 0, { seg: 20 }); k.ball(0.13, '#2b2d31', 0, 9.7, 0); for (const y of [3, 5]) k.box(0.4, 0.7, 0.2, '#37506b', 0, y, 1.0 - (y - 3) * 0.06); return k; }
@@ -186,7 +249,7 @@ export function sanxiantai(k) { // four of its eight arches, so it reads at map 
   for (const [R, a, n] of [[5.9, 0.5, 1.1], [5.2, 2.3, 1.2], [4.6, 3.9, 0.9], [5.7, 4.6, 1], [5, 5.6, 0.7]]) k.tube(Array.from({ length: 13 }, (_, i) => { const t = a + i / 12 * n; return [Math.cos(t) * (R + Math.sin(i * 1.3) * 0.12), 0.21, Math.sin(t) * (R + Math.sin(i * 1.3) * 0.12)]; }), 0.055, '#f4fbfb', { seg: 48 });
   return k;
 }
-export const icons = { taipei101: (k) => taipei101(k, 1), cks, longshan, palace: cabbage, raohe: stall, yangmingshan: volcano, tamsui: loversBridge, yehliu: queensHead, jiufen: jiufenIcon, pingxi: skyLanternIcon, sunmoon: sunMoon, alishan, gaomei, tainan, foguangshan: buddha, dragontiger: (k) => dragonTiger(k), loveriver: loveBoat, kenting: lighthouse, duoliang, chishang, taroko, taichung, lukang, hehuanshan: hehuan, chimei, sicao, qixingtan, sanxiantai };
+export const icons = { taipei101: (k) => taipei101(k, 1), cks, longshan, palace: cabbage, raohe: stall, yangmingshan: volcano, tamsui: loversBridge, yehliu: queensHead, jiufen: jiufenIcon, pingxi: skyLanternIcon, sunmoon: sunMoon, alishan, gaomei, tainan, foguangshan: buddha, dragontiger: (k) => dragonTiger(k), loveriver: loveBoat, kenting: lighthouse, duoliang, chishang, taroko, taichung, lukang, hehuanshan: hehuan, chimei, sicao, qixingtan, sanxiantai, jiaoxi, baguashan, shoushan: macaque, yuli: plates };
 export const vehicles = { train: (k) => train(k, { body: '#2f5fa8', cars: 1 }), bus, car, boat: (k) => boat(k), cafe: teaCup, spa: tub };
 // build → centred group scaled so its largest side = size
 export function icon(fn, size = 1, ground = true) {
