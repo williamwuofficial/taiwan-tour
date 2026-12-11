@@ -1,5 +1,5 @@
 import { regions } from './eat-data.js?v=1';
-import { url, photo, credit } from './photos.js?v=8';
+import { url, photo, credit } from './photos.js?v=9';
 const H = 'food_beefnoodle', im = document.querySelector('#hero img'); im.srcset = [1280, 1920].map((w) => `${url(H, w)} ${w}w`).join(', '); im.sizes = '100vw'; im.src = url(H, 1920); im.alt = photo(H).alt; document.querySelector('#hero small').innerHTML = credit(H);
 const dish = ([k, zh, py, en, text, at]) => `<li class="dish"><figure><img src="${url(k, 500)}" srcset="${url(k, 500)} 500w, ${url(k, 960)} 960w" sizes="(max-width: 700px) 100vw, 300px" alt="${photo(k).alt}" loading="lazy"><figcaption>${credit(k)}</figcaption></figure><div><h3>${en} <span lang="zh-Hant">${zh}</span></h3><p class="py" lang="zh-Latn">${py}</p><p>${text}</p>${at ? `<a class="on" href="explore.html#${at[0]}">On the map: ${at[1]}</a>` : ''}</div></li>`;
 document.querySelector('#info').innerHTML = `<nav class="jump" aria-label="Regions">${regions.map((r) => `<a href="#${r.h.toLowerCase()}">${r.h}</a>`).join('')}</nav>` + regions.map((r) => `<section id="${r.h.toLowerCase()}"><div><h2>${r.h}</h2><p class="note">${r.sub}${r.note ? `. ${r.note}` : ''}</p></div><ul>${r.items.map(dish).join('')}</ul></section>`).join('');

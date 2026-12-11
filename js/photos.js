@@ -207,7 +207,7 @@ const P = {
   food_wagui: {"p": "b/b5/Food_%E7%A2%97%E7%B2%BF,_%E6%9E%97%E5%AE%B6%E9%BA%BB%E8%B1%86%E7%A2%97%E7%B2%BF,_%E9%BA%BB%E8%B1%86%E7%A2%97%E7%B2%BF,_%E5%85%89%E8%8F%AF%E5%A4%9C%E5%B8%82,_%E9%AB%98%E9%9B%84_(15746049501).jpg", "w": 3264, "h": 2448, "by": "bryan...", "lic": "CC BY-SA 2.0", "alt": "Wa-gui"},
   food_porkknuckle: {"p": "d/d7/%E8%90%AC%E5%B7%92%E8%B1%AC%E8%85%B3_(4434285909).jpg", "w": 2144, "h": 1424, "by": "Johnson Wang", "lic": "CC BY-SA 2.0", "alt": "Wanluan pork knuckle"},
   food_bianshi: {"p": "c/c6/Wonton_soup_at_65_Huguosi_St_(20211221172925).jpg", "w": 4032, "h": 2688, "by": "N509FZ", "lic": "CC BY-SA 4.0", "alt": "Wonton soup"},
-  food_mochi: {"p": "0/0a/Handmade_mochi.jpg", "w": 4000, "h": 3000, "by": "Fumikas Sagisavas", "lic": "CC0", "alt": "Mochi"},
+  food_mochi: {"p": "e/e6/Mochi_box_from_Taiwan.jpg", "w": 1080, "h": 810, "by": "Prof.lumacorno", "lic": "CC BY-SA 4.0", "alt": "A box of Taiwanese mochi"},
   food_lunchbox: {"p": "6/6c/%E6%82%9F%E9%A5%95%E6%B1%A0%E4%B8%8A%E9%A3%AF%E5%8C%85_%E9%9B%9E%E8%85%BF%E9%A3%AF%E5%8C%85_20170414.jpg", "w": 3648, "h": 2056, "by": "王新漢", "lic": "CC BY-SA 4.0", "alt": "A Chishang lunch box"},
   food_sugarapple: {"p": "2/27/Sugar-apples_4,_Taitung_County,_Dec_06.JPG", "w": 1600, "h": 1200, "by": "Sengkang", "lic": "CC BY-SA 3.0", "alt": "Sugar apples in Taitung"},
   food_cinavu: {"p": "8/8b/%E6%8E%92%E7%81%A3%E6%97%8F%E9%A3%B2%E9%A3%9F_%E5%8C%97%E8%91%89%E9%83%A8%E8%90%BD%E5%90%89%E6%8B%BF%E5%AF%8C-01.jpg", "w": 2048, "h": 1536, "by": "Sin-siōng", "lic": "CC BY-SA 4.0", "alt": "Cinavu, wrapped in leaves"},
@@ -216,7 +216,7 @@ const P = {
   food_oyster: {"p": "f/fa/Oyster_omelette,_Taipei,_Taiwan._(8447333000)_(2).jpg", "w": 3264, "h": 2448, "by": "istolethetv", "lic": "CC BY 2.0", "alt": "Oyster omelette"},
   food_guabao: {"p": "d/df/Gua_bao_a_Val%C3%A8ncia._%E5%88%88%E5%8C%85.jpg", "w": 4608, "h": 3456, "by": "Francesc Fort", "lic": "CC BY-SA 4.0", "alt": "Gua bao"},
   food_shavedice: {"p": "0/0d/Mango_shaved_ice_Yancheng_Kaohsiung.jpg", "w": 1600, "h": 1200, "by": "OnMyWayTo", "lic": "CC BY-SA 2.0", "alt": "Mango shaved ice in Kaohsiung"},
-  food_danbing: {"p": "7/77/Danbing_(%E8%9B%8B%E9%A4%85),_Utrecht_(2023)_02.jpg", "w": 4032, "h": 2268, "by": "Donald Trung Quoc Don", "lic": "CC BY-SA 4.0", "alt": "Dan bing"},
+  food_danbing: {"p": "e/e6/Taiwanese_egg_cr%C3%AApe_danbing_with_corn.jpg", "w": 4032, "h": 3024, "by": "Heeheemalu", "lic": "CC BY-SA 4.0", "alt": "Egg crepe with corn"},
   food_soymilk: {"p": "d/d2/Taipei_breakfast_with_fresh_soymilk_20071023.jpg", "w": 2848, "h": 2136, "by": "Yun Huang Yong", "lic": "CC BY 2.0", "alt": "Soy milk and youtiao"},
 };
 const CC = (l) => { if (l === 'CC0') return 'https://creativecommons.org/publicdomain/zero/1.0/'; const m = l.match(/^CC (BY(?:-SA)?) ([\d.]+)(?: (\w\w))?/); return m && `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3] + '/' : ''}`; };

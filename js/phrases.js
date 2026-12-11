@@ -1,5 +1,5 @@
 import { phrases, signs } from './phrases-data.js?v=1';
-import { url, photo, credit } from './photos.js?v=8';
+import { url, photo, credit } from './photos.js?v=9';
 const P = 'raohe22', im = document.querySelector('#hero img'); im.srcset = [1280, 1920, 3840].map((w) => `${url(P, w)} ${w}w`).join(', '); im.sizes = '100vw'; im.src = url(P, 1920); im.alt = photo(P).alt; document.querySelector('#hero small').innerHTML = credit(P);
 // speech: the browser's own Mandarin voice, Taiwan first; hidden if there is none
 const say = window.speechSynthesis; let voice = null;
