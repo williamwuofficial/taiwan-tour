@@ -1,4 +1,4 @@
-import { scenes } from './scenes.js';
+import { scenes } from './scenes.js?v=2';
 import { projector, airborne } from './film.js';
 import { credit, photo, url } from '../photos.js';
 import { places } from '../places.js';
