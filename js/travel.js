@@ -1,7 +1,6 @@
 // Google Maps searches, official apps and the two railways. Apps and sites checked in December 2026.
 const play = (id) => ['Android app', 'https://play.google.com/store/apps/details?id=' + id], ios = (id) => ['iPhone app', 'https://apps.apple.com/tw/app/id' + id];
 export const mapUrl = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
-export const dirUrl = (q) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
 // what to search for: at = the place itself, then each sight (by the start of its heading) and each place to eat
 export const maps = {
   taipei101: { at: '台北101 Taipei 101', sights: { Elephant: '象山步道 Elephant Mountain Trail Taipei', 'The damper': '台北101觀景台 Taipei 101 Observatory' }, eat: { 'Din Tai Fung, Taipei 101': '鼎泰豐 101店', 'Tonghua Night Market': '臨江街觀光夜市 Tonghua Night Market' } },
@@ -14,17 +13,17 @@ export const maps = {
   yehliu: { at: '野柳地質公園 Yehliu Geopark', sights: { Queen: '野柳女王頭 Queen’s Head' }, eat: { 'Miaokou Night Market': '基隆廟口夜市' } },
   jiufen: { at: '九份老街 Jiufen Old Street', sights: { Shuqi: '豎崎路 九份', 'A teahouse': '九份 茶館 teahouse', 'Taro balls': '九份 芋圓', Jinguashi: '黃金博物館 Gold Museum Jinguashi' } },
   pingxi: { at: '十分老街 Shifen Old Street', sights: { Sky: '十分老街 Shifen Old Street', Shifen: '十分瀑布 Shifen Waterfall', Houtong: '猴硐貓村 Houtong Cat Village' } },
-  guishan: { at: '龜山島 Guishan Island', dir: '烏石港 Wushi Harbour', sights: { 'Hike 401': '龜山島401高地' }, eat: { 'Wushi Harbour': '烏石港 Wushi Harbour' } },
+  guishan: { at: '龜山島 Guishan Island', sights: { 'Hike 401': '龜山島401高地' }, eat: { 'Wushi Harbour': '烏石港 Wushi Harbour' } },
   taroko: { at: '太魯閣國家公園 Taroko National Park', sights: { Qingshui: '清水斷崖 Qingshui Cliffs', Tianxiang: '天祥 太魯閣 Tianxiang' }, eat: { 'Dongdamen Night Market': '東大門夜市 花蓮' } },
   chishang: { at: '池上 伯朗大道 Brown Avenue Chishang', sights: { Brown: '伯朗大道 Brown Avenue Chishang', 'A rice': '池上飯包 池上車站' } },
   duoliang: { at: '多良車站 Duoliang Station', eat: { 'Dawu Fishing Port': '大武漁港 台東' } },
-  kenting: { at: '墾丁國家公園 Kenting National Park', dir: '墾丁大街 Kenting Street', sights: { Eluanbi: '鵝鑾鼻燈塔 Eluanbi Lighthouse', Baisha: '白沙灣 墾丁 Baisha Beach', Longpan: '龍磐公園 Longpan Park', Sail: '船帆石 Sail Rock Kenting' }, eat: { 'Kenting Street': '墾丁大街' } },
+  kenting: { at: '墾丁國家公園 Kenting National Park', sights: { Eluanbi: '鵝鑾鼻燈塔 Eluanbi Lighthouse', Baisha: '白沙灣 墾丁 Baisha Beach', Longpan: '龍磐公園 Longpan Park', Sail: '船帆石 Sail Rock Kenting' }, eat: { 'Kenting Street': '墾丁大街' } },
   loveriver: { at: '愛河 Love River Kaohsiung', sights: { 'The Love': '愛之船 國賓站 Love Boat Kaohsiung', 'Pier-2': '駁二藝術特區 Pier-2 Art Center', Great: '大港橋 Great Harbor Bridge Kaohsiung' }, eat: { 'Ruifeng Night Market': '瑞豐夜市', 'Liuhe Night Market': '六合夜市' } },
   dragontiger: { at: '龍虎塔 Dragon and Tiger Pagodas Kaohsiung', sights: { Spring: '春秋閣 Spring and Autumn Pavilions Kaohsiung' } },
   foguangshan: { at: '佛光山佛陀紀念館 Fo Guang Shan Buddha Museum', sights: { 'The Big': '佛光山佛陀紀念館 Buddha Museum', Temple: '佛光山 Fo Guang Shan Monastery' } },
   tainan: { at: '台南 安平古堡 Anping Old Fort', sights: { 'Anping Old': '安平古堡 Anping Old Fort', 'Anping Tree': '安平樹屋 Anping Tree House', Chihkan: '赤崁樓 Chihkan Tower', Breakfast: '台南 牛肉湯 beef soup' } },
   alishan: { at: '阿里山國家森林遊樂區 Alishan National Forest', sights: { Sunrise: '祝山觀日平台 Zhushan Alishan', Giant: '阿里山巨木群棧道 Giant Tree Trail', Cherry: '阿里山 沼平公園 Zhaoping Park' }, eat: { Fenqihu: '奮起湖老街 Fenqihu' } },
-  sunmoon: { at: '日月潭 Sun Moon Lake', dir: '水社碼頭 Shuishe Pier', sights: { 'By boat': '水社碼頭 Shuishe Pier', 'Ci’en': '慈恩塔 Ci’en Pagoda', 'The lakeside': '向山遊客中心 Xiangshan Visitor Center', 'Tea eggs': '阿嬤香菇茶葉蛋 玄光碼頭' }, eat: { 'Ita Thao': '伊達邵 Ita Thao' } },
+  sunmoon: { at: '日月潭 Sun Moon Lake', sights: { 'By boat': '水社碼頭 Shuishe Pier', 'Ci’en': '慈恩塔 Ci’en Pagoda', 'The lakeside': '向山遊客中心 Xiangshan Visitor Center', 'Tea eggs': '阿嬤香菇茶葉蛋 玄光碼頭' }, eat: { 'Ita Thao': '伊達邵 Ita Thao' } },
   gaomei: { at: '高美濕地 Gaomei Wetlands', sights: { Sunset: '高美濕地木棧道' }, eat: { 'Wuqi Fishing Port': '梧棲漁港' } },
 };
 const A = {
@@ -46,7 +45,7 @@ export const local = { taipei101: 'metro', cks: 'metro', longshan: 'metro', pala
 const shuttle = ['Taiwan Tourist Shuttle buses', 'https://www.taiwantrip.com.tw/?language=en'];
 export const more = { yehliu: [shuttle], jiufen: [shuttle], sunmoon: [shuttle], alishan: [shuttle, ['Forest Railway tickets', 'https://afrts.forest.gov.tw/']], kenting: [shuttle], taroko: [['Hualien Travel', 'https://tour-hualien.hl.gov.tw/en/'], ['Trail and forest alerts', 'https://hike.taiwan.gov.tw/']], gaomei: [], foguangshan: [], loveriver: [['Kaohsiung Metro', 'https://www.krtc.com.tw/eng/']], dragontiger: [['Kaohsiung Metro', 'https://www.krtc.com.tw/eng/']] };
 const stop = (name, zh, text, go) => `<b>${name}.</b> ${text}${go.map(([id, l]) => ` <button class="jump" data-go="${id}">${l}</button>`).join('')} <a class="map" href="${mapUrl(zh)}" target="_blank" rel="noopener">Map<span class="sr"> of ${name} station</span></a>`;
-/** things on the map that are not places: the trains, and the list of apps */
+/** things on the map that are not places: the trains */
 export const extras = {
   hsr: { name: 'High-speed rail', zh: '台灣高鐵', app: 'thsr', photos: ['hsr44', 'hsr3', 'train221', 'hsr27', 'hsr38', 'hsr33'], lead: 'Taipei to Kaohsiung down the west coast at up to 300 km/h. It turns the whole western side of the island into a day trip.',
     facts: [['Fastest run', 'About an hour and a half, Taipei to Zuoying (Kaohsiung).'], ['Line', 'About 350 km and 12 stations, Nangang to Zuoying. Open since 2007.'], ['Tickets', 'On sale 28 days ahead. Book early for the Early Bird discounts.']],
@@ -58,7 +57,13 @@ export const extras = {
     heading: 'Where to get off', see: [stop('Ruifang', '瑞芳車站', 'For the hill towns.', [['jiufen', 'Jiufen'], ['pingxi', 'Pingxi line']]), stop('Xincheng', '新城太魯閣車站', 'The gate to the gorge.', [['taroko', 'Taroko']]), stop('Chishang', '池上車站', 'Rice fields and bicycles.', [['chishang', 'Chishang']]), stop('Taitung', '台東車站', 'For the southern coast.', [['duoliang', 'Duoliang']])],
     tips: ['Heading south from Taipei to Hualien, the sea is on the left.', 'Buy the station lunchbox. Pork chop, egg and rice, the same for generations.'],
     links: [['Times and tickets', 'https://www.railway.gov.tw/tra-tip-web/tip?lang=EN_US']] },
-  apps: { name: 'Official apps and sites', zh: '官方旅遊資訊', photos: [], lead: 'Put these on your phone before you fly. Each comes from the operator or government that runs the service.',
-    apps: ['thsr', 'tra', 'cwa', 'metro', 'youbike', 'kaohsiung', 'tainan', 'taichung', 'pingtung', 'taitung'],
-    links: [['Arrival card: fill in before you land', 'https://twac.immigration.gov.tw/'], ['Taiwan Tourism Administration', 'https://eng.taiwan.net.tw/'], ['Taiwan PASS: rail, metro and shuttle in one', 'https://twpass.funpass.app/?lang=en_US'], shuttle, ['Taipei FunPASS', 'https://funpass.travel.taipei/?lang=en_US'], ['Alishan Forest Railway tickets', 'https://afrts.forest.gov.tw/'], ['Trail and forest alerts', 'https://hike.taiwan.gov.tw/'], ['Weather and typhoons', 'https://www.cwa.gov.tw/V8/E/']] },
 };
+
+/** the Info page */
+export const info = [
+  { h: 'Before you fly', links: [['Arrival card', 'https://twac.immigration.gov.tw/', 'Fill it in online before you land.'], ['Taiwan Tourism Administration', 'https://eng.taiwan.net.tw/', 'The national tourism site, in English.'], ['Weather and typhoons', 'https://www.cwa.gov.tw/V8/E/', 'Forecasts and warnings from the national weather service.']], apps: ['cwa'] },
+  { h: 'Getting around', apps: ['thsr', 'tra', 'metro', 'youbike'], links: [['Taiwan PASS', 'https://twpass.funpass.app/?lang=en_US', 'Rail, metro and shuttle buses on one ticket.'], ['Taiwan Tourist Shuttle', 'https://www.taiwantrip.com.tw/?language=en', 'Buses from stations to the famous sights.'], ['Alishan Forest Railway tickets', 'https://afrts.forest.gov.tw/', 'Book ahead for blossom season and weekends.']] },
+  { h: 'City by city', apps: ['kaohsiung', 'tainan', 'taichung', 'pingtung', 'taitung'], links: [['Taipei', 'https://www.travel.taipei/en'], ['New Taipei', 'https://newtaipei.travel/en'], ['Hualien', 'https://tour-hualien.hl.gov.tw/en/']] },
+  { h: 'In the mountains', links: [['Trail and forest alerts', 'https://hike.taiwan.gov.tw/', 'Closures and permits.'], ['Taroko National Park', 'https://www.taroko.gov.tw/en', 'Which roads and trails are open.'], ['Yangmingshan National Park', 'https://www.ymsnp.gov.tw/']] },
+  { h: 'If you need help', phones: [['110', 'Police'], ['119', 'Ambulance and fire'], ['0800-011-765', 'Tourist hotline, free, 24 hours, in English']] },
+];

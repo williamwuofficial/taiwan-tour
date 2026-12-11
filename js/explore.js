@@ -3,7 +3,7 @@ import { nz } from './cine.js';
 import { icons, icon, spinParts, thumbnails, glyphs, vehicles, train, hsr, hsrCar } from './models.js?v=3';
 import { places } from './places.js';
 import { details, tw } from './details.js?v=3';
-import { maps, mapUrl, dirUrl, local, more, extras, all } from './travel.js?v=3';
+import { maps, mapUrl, local, more, extras, all } from './travel.js?v=4';
 import { url, best, photo, credit } from './photos.js?v=3';
 import { scenes } from './tour/meta.js';
 
@@ -89,23 +89,23 @@ const mapLink = (q, of) => `<a class="map" href="${mapUrl(q)}" ${ext}>Map<span c
 const shotsHtml = (g) => g.length ? `<div id="shots"><div id="reel">${g.map((k, x) => `<button data-z="${x}" aria-label="Enlarge: ${photo(k).alt}"><img ${x ? 'loading="lazy"' : ''} src="${url(k, 960)}" srcset="${url(k, 960)} 960w, ${url(k, 1280)} 1280w, ${url(k, 1920)} 1920w" sizes="(max-width: 700px) 100vw, 600px" alt="${photo(k).alt}"></button>`).join('')}</div><p class="capline"></p><div class="thumbs">${g.map((k, x) => `<button data-t="${x}" aria-label="Photo ${x + 1}: ${photo(k).alt}"><img loading="lazy" src="${url(k, 330)}" alt=""></button>`).join('')}</div></div>` : '<div class="top"></div>';
 const links = (l) => `<ul class="links">${l.map(([x, u]) => `<li><a href="${u}" ${ext}>${x}<span>${host(u)}</span></a></li>`).join('')}</ul>`;
 const appCard = (id) => { const a = all[id]; return `<section class="go ${id}"><h3>${a.name} <span lang="zh-Hant">${a.zh === a.name ? '' : a.zh}</span></h3><p>${a.text}</p><div>${a.links.map(([l, u]) => `<a href="${u}" ${ext}>${l}</a>`).join('')}</div></section>`; };
-const appRow = '<button class="more" data-go="apps">All the official apps for your trip</button>';
+const appRow = '<a class="more" href="info.html">All the official apps for your trip</a>';
 function show(title, modelFn, id, push) { $('.headline').append(spinC); spinC.hidden = !modelFn; const reel = $('#reel'); if (reel) { pic(0); let rt; reel.onscroll = () => { cancelAnimationFrame(rt); rt = requestAnimationFrame(() => pic(Math.round(reel.scrollLeft / reel.clientWidth))); }; } $('#panel').scrollTop = 0; document.body.classList.add('open'); if (model) sS.remove(model); model = null; if (modelFn) { model = icon(modelFn, 1.75, false); sS.add(model); } $('#ttl').focus({ preventScroll: true }); document.title = `${title} · Explore Taiwan`; if (push) history.replaceState(null, '', '#' + id); }
 function look(holder) { const w = new T.Vector3(); holder.getWorldPosition(w); const D = 12.5, sx = wide() ? Math.min(600, innerWidth) / innerWidth * D * 0.27 * cam.aspect : 0; goTo(new T.Vector3(w.x + sx, 0, w.z + (wide() ? 0 : 2.6)), new T.Vector3(0, D * 0.72, D * 0.72), calm); }
 const mark = () => [...pins, ...rides].forEach((q) => q.b.classList.toggle('on', q === sel));
 function openExtra(id, push) {
-  const x = extras[id], ride = rides.find((q) => q.id === id); if (!sel) back = document.activeElement; sel = ride || { p: { id } }; mark(); gal = x.photos; gi = 0;
+  const x = extras[id], ride = rides.find((q) => q.id === id); if (!sel) back = document.activeElement; sel = ride; mark(); gal = x.photos; gi = 0;
   $('#body').innerHTML = `${shotsHtml(gal)}<div class="headline"><div><h2 id="ttl" tabindex="-1">${x.name}</h2><p class="zh" lang="zh-Hant">${x.zh}</p></div></div><p class="lead">${x.lead}</p>
   ${x.facts ? `<dl class="facts">${x.facts.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>` : ''}${x.app ? appCard(x.app) : ''}${x.see ? sec(x.heading, `<ul>${x.see.map((s) => `<li>${s}</li>`).join('')}</ul>`) : ''}${x.tips ? sec('Good to know', `<ul>${x.tips.map((s) => `<li>${s}</li>`).join('')}</ul>`) : ''}
-  ${x.apps ? x.apps.map(appCard).join('') : ''}${sec('Official websites', links(x.links))}${x.app ? appRow : ''}`;
-  show(x.name, id === 'hsr' ? hsr : id === 'tra' ? vehicles.train : null, id, push); if (ride) look(ride.holder);
+  ${sec('Official websites', links(x.links))}${x.app ? appRow : ''}`;
+  show(x.name, id === 'hsr' ? hsr : id === 'tra' ? vehicles.train : null, id, push); look(ride.holder);
 }
 const tourName = (id) => scenes.find((s) => s.id === id);
 function open(id, push = true) {
   if (extras[id]) return openExtra(id, push); const i = places.findIndex((p) => p.id === id); if (i < 0) return; if (!sel) back = document.activeElement; sel = pins[i]; const p = places[i]; mark(); const t = p.tour && tourName(p.tour), n = places[(i + 1) % places.length], v = places[(i - 1 + places.length) % places.length];
   const d = details[id], mp = maps[id]; gal = d.photos; gi = 0; const sight = (s) => { const h = s.match(/<b>(.*?)<\/b>/)?.[1] || s, k = Object.keys(mp.sights || {}).find((x) => h.startsWith(x)); return s + (k ? ' ' + mapLink(mp.sights[k], h.replace(/[.:]$/, '')) : ''); };
   $('#body').innerHTML = `${shotsHtml(gal)}
-  <div class="headline"><div><h2 id="ttl" tabindex="-1">${p.name}</h2><p class="zh" lang="zh-Hant">${p.zh}</p></div></div><p class="lead">${p.lead}</p><p class="gmaps"><a href="${mapUrl(mp.at)}" ${ext}>Open in Google Maps</a><a href="${dirUrl(mp.dir || mp.at)}" ${ext}>Directions</a></p>${p.warn ? `<p class="warn">${p.warn}</p>` : ''}
+  <div class="headline"><div><h2 id="ttl" tabindex="-1">${p.name}</h2><p class="zh" lang="zh-Hant">${p.zh}</p></div></div><p class="lead">${p.lead}</p><p class="gmaps"><a href="${mapUrl(mp.at)}" ${ext}>Open in Google Maps</a></p>${p.warn ? `<p class="warn">${p.warn}</p>` : ''}
   <dl class="facts"><dt>Best time</dt><dd>${d.when}</dd><dt>Allow</dt><dd>${d.allow}</dd>${d.hours ? `<dt>Hours</dt><dd>${d.hours}</dd>` : ''}<dt>Get there</dt><dd>${p.go}</dd></dl>
   ${sec('What you can see', `<ul>${p.see.map((s) => `<li>${sight(s)}</li>`).join('')}</ul>`)}${sec('Eat and drink', `<p>${d.eat}</p>${mp.eat ? `<p class="eatmaps">${Object.entries(mp.eat).map(([l, q]) => `<a class="map" href="${mapUrl(q)}" ${ext}>${l}</a>`).join('')}</p>` : ''}`)}${sec('Good to know', `<ul>${d.tips.map((s) => `<li>${s}</li>`).join('')}</ul>`)}${p.fact ? `<p class="fact">${p.fact}</p>` : ''}
   ${appCard(local[id])}
@@ -143,4 +143,4 @@ function loop(now) {
   }
   R.render(scene, cam); labels(); if (model && sel) { model.rotation.y = calm ? -0.5 : T0 * 0.55; spinParts(model, dt); spinR.render(sS, sC); }
 }
-document.querySelector('link[rel=icon]').href = img.train; R.compile(scene, cam); requestAnimationFrame(loop); document.body.classList.add('ready'); if (location.hash) open(location.hash.slice(1), false); addEventListener('hashchange', () => open(location.hash.slice(1), false)); $('#apps').onclick = () => open('apps'); window.explore = { open, close, home, rides };
+document.querySelector('link[rel=icon]').href = img.train; R.compile(scene, cam); requestAnimationFrame(loop); document.body.classList.add('ready'); if (location.hash) open(location.hash.slice(1), false); addEventListener('hashchange', () => open(location.hash.slice(1), false)); window.explore = { open, close, home, rides };
