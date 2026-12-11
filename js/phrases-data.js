@@ -1,0 +1,102 @@
+// Phrases in Taiwan Mandarin (traditional characters, pinyin with tones), and signs you will see.
+// Each phrase: [characters, pinyin, English, optional note]. Taiwanese (Hokkien) lines use Tâi-lô spelling and have no audio.
+export const phrases = [
+  { h: 'Hello and thanks', items: [
+    ['你好', 'nǐ hǎo', 'Hello'],
+    ['謝謝', 'xièxie', 'Thank you'],
+    ['不好意思', 'bù hǎoyìsi', 'Excuse me / sorry', 'The one you will use most: to get past, to get attention, or to apologise for a small thing.'],
+    ['對不起', 'duìbùqǐ', 'I’m sorry', 'For a real apology.'],
+    ['沒關係', 'méi guānxi', 'No problem / it’s fine'],
+    ['再見', 'zàijiàn', 'Goodbye'],
+    ['我聽不懂中文', 'wǒ tīng bù dǒng Zhōngwén', 'I don’t understand Chinese'],
+    ['請問…', 'qǐngwèn…', 'May I ask…', 'Start any question with this and you will sound polite.'],
+  ] },
+  { h: 'Getting around', items: [
+    ['…在哪裡？', '… zài nǎlǐ?', 'Where is …?', 'Point at the place name on your phone, then say this.'],
+    ['廁所在哪裡？', 'cèsuǒ zài nǎlǐ?', 'Where is the toilet?'],
+    ['捷運站', 'jiéyùn zhàn', 'Metro station'],
+    ['火車站', 'huǒchē zhàn', 'Railway station'],
+    ['高鐵站', 'gāotiě zhàn', 'High-speed rail station'],
+    ['請到這裡', 'qǐng dào zhèlǐ', 'Please take me here', 'For taxis. Show the address in Chinese at the same time.'],
+    ['請在這裡停', 'qǐng zài zhèlǐ tíng', 'Please stop here'],
+    ['我迷路了', 'wǒ mílù le', 'I’m lost'],
+  ] },
+  { h: 'Eating out', items: [
+    ['我要這個', 'wǒ yào zhège', 'I’d like this one', 'Point. It works everywhere.'],
+    ['內用', 'nèiyòng', 'Eat here', 'You will be asked 內用還是外帶? “Eat here or take away?”'],
+    ['外帶', 'wàidài', 'Take away'],
+    ['不要辣', 'bú yào là', 'Not spicy, please'],
+    ['我吃素', 'wǒ chī sù', 'I’m vegetarian', 'Taiwan’s Buddhist vegetarian food is excellent. Look for a 素 sign.'],
+    ['我對花生過敏', 'wǒ duì huāshēng guòmǐn', 'I’m allergic to peanuts', 'Swap 花生 for 蝦 (xiā, shrimp), 蛋 (dàn, egg) or 牛奶 (niúnǎi, milk).'],
+    ['好吃！', 'hǎochī!', 'Delicious!'],
+    ['買單', 'mǎidān', 'The bill, please', 'At many small places you pay at the counter as you leave.'],
+  ] },
+  { h: 'Bubble tea', note: 'Every tea shop asks two things: how sweet, and how much ice.', items: [
+    ['全糖', 'quán táng', 'Full sugar'],
+    ['半糖', 'bàn táng', 'Half sugar'],
+    ['微糖', 'wéi táng', 'A little sugar'],
+    ['無糖', 'wú táng', 'No sugar'],
+    ['少冰', 'shǎo bīng', 'Less ice'],
+    ['去冰', 'qù bīng', 'No ice', 'Still cold, just without the cubes.'],
+    ['熱的', 'rè de', 'Hot'],
+    ['珍珠奶茶', 'zhēnzhū nǎichá', 'Bubble milk tea'],
+  ] },
+  { h: 'Shops and paying', items: [
+    ['多少錢？', 'duōshǎo qián?', 'How much is it?'],
+    ['可以刷卡嗎？', 'kěyǐ shuākǎ ma?', 'Can I pay by card?', 'Night markets and small shops are often cash only.'],
+    ['要袋子嗎？', 'yào dàizi ma?', 'Do you need a bag?', 'Bags cost a few dollars. Answer 不用 if not.'],
+    ['不用，謝謝', 'búyòng, xièxie', 'No need, thanks', 'Also the answer when a convenience store asks 要載具嗎? about an e-receipt carrier.'],
+    ['太貴了', 'tài guì le', 'That’s too expensive', 'Only at markets. Shops have fixed prices.'],
+  ] },
+  { h: 'Help', items: [
+    ['救命！', 'jiùmìng!', 'Help!'],
+    ['請幫我叫救護車', 'qǐng bāng wǒ jiào jiùhùchē', 'Please call an ambulance', 'Dial 119 for ambulance and fire, 110 for police.'],
+    ['我不舒服', 'wǒ bù shūfu', 'I don’t feel well'],
+    ['藥局在哪裡？', 'yàojú zài nǎlǐ?', 'Where is a pharmacy?'],
+  ] },
+  { h: 'A few words of Taiwanese', hokkien: true, note: 'Taiwanese Hokkien is the everyday language of many older people and the south. A word of it always gets a smile.', items: [
+    ['多謝', 'to-siā', 'Thank you'],
+    ['食飽未？', 'tsia̍h-pá buē?', 'Have you eaten?', 'A greeting, not an invitation. Answer 食飽矣 (tsia̍h-pá ah), “I have”.'],
+    ['好食', 'hó-tsia̍h', 'Delicious'],
+    ['歹勢', 'pháinn-sè', 'Sorry / excuse me'],
+  ] },
+];
+
+// Signs: [characters, pinyin, English, style, note]. Styles: go (green), info (blue), stop (red), warn (amber), shop (cream).
+export const signs = [
+  { h: 'Stations and trains', items: [
+    ['出口', 'chūkǒu', 'Exit', 'go', 'Metro exits are numbered. Check the map for the one nearest you.'],
+    ['入口', 'rùkǒu', 'Entrance', 'go'],
+    ['往', 'wǎng', 'Towards', 'info', 'Before a place name: 往淡水 means trains towards Tamsui.'],
+    ['轉乘', 'zhuǎnchéng', 'Change here', 'info'],
+    ['月台', 'yuètái', 'Platform', 'info'],
+    ['北上 · 南下', 'běishàng · nánxià', 'Northbound · Southbound', 'info', 'How Taiwan Railway and the high-speed rail mark their platforms.'],
+    ['自由座', 'zìyóu zuò', 'Unreserved seats', 'info', 'On the high-speed rail, only certain cars. Check the platform signs.'],
+    ['博愛座', 'bó’ài zuò', 'Priority seat', 'info', 'Dark blue seats. People leave them empty even when the train is full.'],
+    ['禁止飲食', 'jìnzhǐ yǐnshí', 'No eating or drinking', 'stop', 'Inside metro stations and on trains, even water or gum. Fines are real.'],
+  ] },
+  { h: 'Toilets', items: [
+    ['廁所 · 洗手間', 'cèsuǒ · xǐshǒujiān', 'Toilet', 'info'],
+    ['男', 'nán', 'Men', 'info'],
+    ['女', 'nǚ', 'Women', 'stop'],
+    ['衛生紙請丟入馬桶', 'wèishēngzhǐ qǐng diū rù mǎtǒng', 'Toilet paper goes in the toilet', 'shop', 'Modern toilets take paper. If the sign says 請丟垃圾桶, use the bin.'],
+  ] },
+  { h: 'Shops and doors', items: [
+    ['推', 'tuī', 'Push', 'shop'],
+    ['拉', 'lā', 'Pull', 'shop'],
+    ['營業中', 'yíngyè zhōng', 'Open', 'go'],
+    ['休息中', 'xiūxí zhōng', 'Closed for now', 'stop', 'Often a mid-afternoon break.'],
+    ['公休', 'gōngxiū', 'Closed today', 'stop', 'Followed by the day: 週一公休 means closed on Mondays.'],
+    ['只收現金', 'zhǐ shōu xiànjīn', 'Cash only', 'shop'],
+    ['素', 'sù', 'Vegetarian', 'go', 'A big 素 on a sign or menu means meat-free, often vegan.'],
+  ] },
+  { h: 'Warnings and trails', items: [
+    ['禁止吸菸', 'jìnzhǐ xīyān', 'No smoking', 'stop'],
+    ['危險', 'wéixiǎn', 'Danger', 'warn'],
+    ['小心落石', 'xiǎoxīn luòshí', 'Beware of falling rocks', 'warn', 'Common in Taroko and on mountain roads. Don’t stop under cliffs.'],
+    ['封閉', 'fēngbì', 'Closed', 'stop', 'On a trail or road. It is closed for a reason. Typhoon and earthquake damage is common.'],
+    ['施工中', 'shīgōng zhōng', 'Works in progress', 'warn'],
+    ['緊急出口', 'jǐnjí chūkǒu', 'Emergency exit', 'go'],
+    ['避難方向', 'bìnàn fāngxiàng', 'Evacuation route', 'go', 'Follow these in an earthquake or a fire. Small tremors are frequent and usually harmless.'],
+  ] },
+];
