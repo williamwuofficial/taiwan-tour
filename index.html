@@ -4,26 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Taiwan Tour</title>
-<meta name="description" content="Sit by the window and watch Taiwan go past: an endless animated journey by train, boat, bus and car.">
+<meta name="description" content="Taiwan as a short film: thirteen stops by train, boat, bus and car, in photographs.">
 <meta name="theme-color" content="#0d1522">
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-<link rel="modulepreload" href="vendor/three/three.min.js">
+<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
 </head>
-<body class="tour">
-<canvas id="view" aria-label="Animated scenery of Taiwan seen from inside a moving vehicle"></canvas>
-<div id="cover"></div>
+<body class="tour loading">
+<img id="flat" alt="">
+<canvas id="view" aria-label="A film of photographs of Taiwan"></canvas>
+<canvas id="air" aria-hidden="true"></canvas>
 <header class="bar">
   <a class="brand" href="index.html">Taiwan Tour <span lang="zh-Hant">臺灣漫遊</span></a>
   <nav aria-label="Pages"><a href="index.html" aria-current="page">Tour</a><a href="explore.html">Explore</a></nav>
 </header>
 <section id="cap" aria-live="polite">
   <p id="capBy"></p>
-  <h1><span id="capName"></span> <span id="capZh" lang="zh-Hant"></span></h1>
+  <h1><span id="capZh" lang="zh-Hant"></span> <span id="capName"></span></h1>
   <p id="capNote"></p>
 </section>
-<p id="hint">Drag to look around. Scroll to zoom.</p>
+<canvas id="route" width="455" height="760" aria-hidden="true"></canvas>
+<p id="photo"></p>
 <ol id="guide" aria-label="Stops"></ol>
 <footer id="player">
   <button id="play"></button>
@@ -32,7 +34,6 @@
   <button id="stops" aria-expanded="false" aria-controls="guide">Stops</button>
   <button id="full"></button>
 </footer>
-<p class="nogl-msg">This page needs WebGL, which your browser has turned off. Turn on hardware acceleration and reload.</p>
 <script type="module" src="js/tour/main.js"></script>
 </body>
 </html>

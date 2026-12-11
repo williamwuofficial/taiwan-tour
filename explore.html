@@ -9,6 +9,7 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="modulepreload" href="vendor/three/three.min.js">
 </head>
 <body class="explore">
@@ -19,7 +20,8 @@
   <nav aria-label="Pages"><a href="index.html">Tour</a><a href="explore.html" aria-current="page">Explore</a></nav>
 </header>
 <section id="hello"><h1>Pick a place</h1><p>Drag to move, scroll to zoom, and tap any model to see what’s there.</p></section>
-<aside id="panel" role="dialog" aria-labelledby="ttl"><div class="hero"><canvas id="spin" width="250" height="250" aria-hidden="true"></canvas><button id="shut" aria-label="Close"></button></div><div id="body"></div></aside>
+<aside id="panel" role="dialog" aria-labelledby="ttl"><button id="shut" aria-label="Close"></button><div id="body"></div></aside>
+<dialog id="box" aria-label="Photo"><img alt=""><p></p><div><button data-d="-1">Previous</button><button data-d="1">Next</button><button data-d="0">Close</button></div></dialog>
 <p id="credit">Railways © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Terrain: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain Tiles</a></p>
 <p class="nogl-msg">This map needs WebGL, which your browser has turned off. Turn on hardware acceleration and reload.</p>
 <script type="module" src="js/explore.js"></script>

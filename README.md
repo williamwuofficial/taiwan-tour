@@ -1,11 +1,11 @@
 # Taiwan Tour 臺灣漫遊
 
-Sit by the window and watch Taiwan go past, then pick somewhere to visit.
+Watch Taiwan go past as a short film, then pick somewhere to visit.
 
-- **Tour** (`index.html`): a looping nine-minute journey in 13 scenes, by train, boat, bus and car, with stops in a Jiufen teahouse and a Beitou hot spring. Pausing stops the vehicle, not the world.
-- **Explore** (`explore.html`): a 3D relief map with 22 places and what to see at each.
+- **Tour** (`index.html`): a looping film of 13 stops and 50 photographs. Slow camera moves, dissolves and titles are all computed from one clock, so any moment can be scrubbed to. When it pauses, water, mist and birds keep moving.
+- **Explore** (`explore.html`): a 3D relief map with 22 places. Each opens a photo gallery, practical notes and links to official sites.
 
-Everything on screen is drawn in code with [three.js](https://threejs.org). There are no premade icons, models or textures, and no build step.
+The map, its icons and the film effects are drawn in code, with [three.js](https://threejs.org) and WebGL. Photos are loaded from Wikimedia Commons, each with its credit and licence on screen. No build step.
 
 ## Run it
 
@@ -19,15 +19,17 @@ Then open http://localhost:5181.
 
 | File | What it does |
 |---|---|
-| `js/core.js` | Plants, water, sky, weather, birds |
-| `js/cine.js` | The film look: cloud-filled sky, forested mountains, sea, leaf-by-leaf plants, final grade |
-| `js/models.js` | Landmarks and icons |
-| `js/tour/scenes.js` | The 13 scenes |
-| `js/tour/cabins.js` | Vehicle interiors |
-| `js/tour/main.js` | Timeline and playback |
+| `js/tour/scenes.js` | The film as data: photos, lines, camera moves |
+| `js/tour/film.js` | The projector: transitions, grade, water, mist, birds |
+| `js/tour/main.js` | Timeline, titles and playback |
+| `js/photos.js` | Every photo, with author and licence (made by `tools/photos.py`) |
+| `js/details.js` | Fuller notes and official links for each place |
+| `js/models.js`, `js/core.js`, `js/cine.js` | 3D landmarks and icons |
 | `js/explore.js`, `js/places.js` | The map and its text |
 | `tools/` | Scripts that made `data/` (one-off) |
 
 ## Credits
+
+Photographs belong to the people named beside them, under the Creative Commons licences shown. Official photo thumbnails come from the Tourism Administration's [Open Multimedia Data in Tourism](https://media.taiwan.net.tw/en-us/portal) (Open Government Data License).
 
 Railways © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL). Terrain from [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Typeface: Bricolage Grotesque (OFL). three.js (MIT). Visitor figures from Taiwan's 2025 inbound visitor survey.
