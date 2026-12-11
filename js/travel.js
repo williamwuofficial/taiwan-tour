@@ -31,7 +31,6 @@ export const maps = {
   sicao: { at: '四草綠色隧道 Sicao Green Tunnel', sights: { Dazhong: '四草大眾廟' }, eat: { Anping: '安平老街 台南' } },
   qixingtan: { at: '七星潭 Qixingtan Beach Hualien', eat: { 'Dongdamen Night Market': '東大門夜市 花蓮' } },
   sanxiantai: { at: '三仙台 Sanxiantai', eat: { 'Chenggong harbour': '成功漁港 台東' } },
-  lanyu: { at: '蘭嶼 Orchid Island', sights: { Underground: '野銀部落 蘭嶼', 'The coast': '龍頭岩 蘭嶼 Dragon Head Rock' } },
   gaomei: { at: '高美濕地 Gaomei Wetlands', sights: { Sunset: '高美濕地木棧道' }, eat: { 'Wuqi Fishing Port': '梧棲漁港' } },
 };
 const A = {
@@ -50,10 +49,10 @@ const A = {
 };
 export const all = A;
 /** which official app to suggest at each place */
-export const local = { taipei101: 'metro', cks: 'metro', longshan: 'metro', palace: 'palace', raohe: 'metro', yangmingshan: 'metro', tamsui: 'metro', jiufen: 'tra', pingxi: 'tra', taroko: 'tra', chishang: 'taitung', duoliang: 'taitung', kenting: 'pingtung', loveriver: 'kaohsiung', dragontiger: 'kaohsiung', foguangshan: 'kaohsiung', tainan: 'tainan', gaomei: 'taichung', sunmoon: 'thsr', guishan: 'cwa', yehliu: 'cwa', alishan: 'alishan', taichung: 'taichung', lukang: 'thsr', hehuanshan: 'cwa', chimei: 'tainan', sicao: 'tainan', qixingtan: 'tra', sanxiantai: 'taitung', lanyu: 'taitung' };
+export const local = { taipei101: 'metro', cks: 'metro', longshan: 'metro', palace: 'palace', raohe: 'metro', yangmingshan: 'metro', tamsui: 'metro', jiufen: 'tra', pingxi: 'tra', taroko: 'tra', chishang: 'taitung', duoliang: 'taitung', kenting: 'pingtung', loveriver: 'kaohsiung', dragontiger: 'kaohsiung', foguangshan: 'kaohsiung', tainan: 'tainan', gaomei: 'taichung', sunmoon: 'thsr', guishan: 'cwa', yehliu: 'cwa', alishan: 'alishan', taichung: 'taichung', lukang: 'thsr', hehuanshan: 'cwa', chimei: 'tainan', sicao: 'tainan', qixingtan: 'tra', sanxiantai: 'taitung' };
 /** more official pages, by place */
 const shuttle = ['Taiwan Tourist Shuttle buses', 'https://www.taiwantrip.com.tw/?language=en'];
-export const more = { lukang: [shuttle], sanxiantai: [shuttle], lanyu: [['Weather and typhoons', 'https://www.cwa.gov.tw/V8/E/']], yehliu: [shuttle], jiufen: [shuttle], sunmoon: [shuttle], alishan: [shuttle, ['Forest Railway tickets', 'https://afrts.forest.gov.tw/']], kenting: [shuttle], taroko: [['Hualien Travel', 'https://tour-hualien.hl.gov.tw/en/'], ['Trail and forest alerts', 'https://hike.taiwan.gov.tw/']], gaomei: [], foguangshan: [], loveriver: [['Kaohsiung Metro', 'https://www.krtc.com.tw/eng/']], dragontiger: [['Kaohsiung Metro', 'https://www.krtc.com.tw/eng/']] };
+export const more = { lukang: [shuttle], sanxiantai: [shuttle], yehliu: [shuttle], jiufen: [shuttle], sunmoon: [shuttle], alishan: [shuttle, ['Forest Railway tickets', 'https://afrts.forest.gov.tw/']], kenting: [shuttle], taroko: [['Hualien Travel', 'https://tour-hualien.hl.gov.tw/en/'], ['Trail and forest alerts', 'https://hike.taiwan.gov.tw/']], gaomei: [], foguangshan: [], loveriver: [['Kaohsiung Metro', 'https://www.krtc.com.tw/eng/']], dragontiger: [['Kaohsiung Metro', 'https://www.krtc.com.tw/eng/']] };
 const stop = (name, zh, text, go) => `<b>${name}.</b> ${text}${go.map(([id, l]) => ` <button class="jump" data-go="${id}">${l}</button>`).join('')} <a class="map" href="${mapUrl(zh)}" target="_blank" rel="noopener">Map<span class="sr"> of ${name} station</span></a>`;
 /** things on the map that are not places: the trains */
 export const extras = {
@@ -64,7 +63,7 @@ export const extras = {
     links: [['Book online', 'https://irs.thsrc.com.tw/IMINT/?locale=en'], ['THSR Pass for visitors', 'https://pass.thsrc.com.tw/oatsb2c/home.do?G=3'], ['Timetable and fares', 'https://en.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c'], ['Taiwan High Speed Rail', 'https://en.thsrc.com.tw/']] },
   tra: { name: 'Taiwan Railway', zh: '臺鐵', app: 'tra', photos: ['duoliang22', 'pingxi21', 'duoliang50', 'train210'], lead: 'The older line that goes everywhere the fast one doesn’t: right around the island, along the Pacific, and up into the coal valleys.',
     facts: [['Best ride', 'Hualien to Taitung and on to the south, between mountains and sea.'], ['Express trains', 'Need a reserved seat. The east coast sells out, so book ahead.'], ['Local trains', 'Just tap in and out with an EasyCard.']],
-    heading: 'Where to get off', see: [stop('Ruifang', '瑞芳車站', 'For the hill towns.', [['jiufen', 'Jiufen'], ['pingxi', 'Pingxi line']]), stop('Xincheng', '新城太魯閣車站', 'The gate to the gorge.', [['taroko', 'Taroko']]), stop('Hualien', '花蓮車站', 'For the Pacific shore.', [['qixingtan', 'Qixingtan']]), stop('Chishang', '池上車站', 'Rice fields and bicycles.', [['chishang', 'Chishang']]), stop('Taitung', '台東車站', 'For the southern coast.', [['duoliang', 'Duoliang'], ['sanxiantai', 'Sanxiantai'], ['lanyu', 'Orchid Island']])],
+    heading: 'Where to get off', see: [stop('Ruifang', '瑞芳車站', 'For the hill towns.', [['jiufen', 'Jiufen'], ['pingxi', 'Pingxi line']]), stop('Xincheng', '新城太魯閣車站', 'The gate to the gorge.', [['taroko', 'Taroko']]), stop('Hualien', '花蓮車站', 'For the Pacific shore.', [['qixingtan', 'Qixingtan']]), stop('Chishang', '池上車站', 'Rice fields and bicycles.', [['chishang', 'Chishang']]), stop('Taitung', '台東車站', 'For the southern coast.', [['duoliang', 'Duoliang'], ['sanxiantai', 'Sanxiantai']])],
     tips: ['Heading south from Taipei to Hualien, the sea is on the left.', 'Buy the station lunchbox. Pork chop, egg and rice, the same for generations.'],
     links: [['Times and tickets', 'https://www.railway.gov.tw/tra-tip-web/tip?lang=EN_US']] },
 };

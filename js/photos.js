@@ -171,12 +171,6 @@ const P = {
   sanxiantai13: {"p": "2/29/Taitung-County_Taiwan_Sansiantai-Bridge-02.jpg", "w": 5730, "h": 3223, "by": "CEphoto, Uwe Aranas", "lic": "CC BY-SA 3.0", "alt": "The eight-arch bridge"},
   sanxiantai26: {"p": "e/e4/Sansiantai_Bridge_04.jpg", "w": 3456, "h": 2430, "by": "Bernard Gagnon", "lic": "CC BY-SA 3.0", "alt": "Steps across the bridge"},
   sanxiantai17: {"p": "d/dd/Eight_arch_bridge_with_rock_at_Sansiantai_Scenic_Area.jpg", "w": 3541, "h": 2565, "by": "Jiashiang", "lic": "CC BY 2.0", "alt": "Waves below the bridge"},
-  lanyu83: {"p": "4/47/Two_Ipiroauns_on_the_beach_near_Langdao_Fishing_Port.jpg", "w": 3072, "h": 1991, "by": "xiangyang17", "lic": "CC BY 2.0", "alt": "Tatala canoes on the beach"},
-  lanyu1: {"p": "1/1d/Orchid_Island_(Lanyu)_(36621072651).jpg", "w": 7318, "h": 4162, "by": "白士 李", "lic": "CC BY 2.0", "alt": "Sea stacks on the coast"},
-  lanyu3: {"p": "d/d8/Dragon_Rock_at_Orchid_Island_(Lanyu)_(36289643826).jpg", "w": 7360, "h": 4912, "by": "白士 李", "lic": "CC BY 2.0", "alt": "Stars over Dragon Head Rock"},
-  lanyu82: {"p": "1/1d/Lanyu_8.JPG", "w": 2816, "h": 2112, "by": "Kailing3", "lic": "CC BY-SA 3.0", "alt": "A painted Tao canoe"},
-  lanyu68: {"p": "e/e4/Aerial_view_of_Yayo_from_airplane.jpg", "w": 6000, "h": 4000, "by": "Demian&Jules", "lic": "CC BY-SA 2.0", "alt": "A village from the air"},
-  lanyu9: {"p": "8/8a/Goats_at_Orchid_Island_20100915.jpg", "w": 4032, "h": 3024, "by": "othree", "lic": "CC BY 2.0", "alt": "Goats on the shore"},
 };
 const CC = (l) => { if (l === 'CC0') return 'https://creativecommons.org/publicdomain/zero/1.0/'; const m = l.match(/^CC (BY(?:-SA)?) ([\d.]+)(?: (\w\w))?/); return m && `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3] + '/' : ''}`; };
 const TH = [330, 500, 960, 1280, 1920, 3840];
