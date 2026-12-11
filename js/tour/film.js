@@ -1,16 +1,18 @@
 // The projector: photographs in, one graded frame out. Everything is a function of (clock, ambient time), so any moment can be scrubbed to.
-import { url, photo } from '../photos.js';
+import { best, photo } from '../photos.js?v=3';
 const FS = `#version 300 es
 precision highp float; out vec4 o; uniform sampler2D A,B; uniform vec2 res; uniform vec4 pa,pb; uniform vec4 fa,fb; uniform float k,kind,T,night,mob;
-// p = zoom, pan x, pan y, aspect. f = water line, mist, rain, unused
+// p = zoom, pan x, pan y, aspect. f = unused, mist, rain, unused
 float h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float n(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
 float fb4(vec2 p){ float a=.5,s=0.; for(int i=0;i<4;i++){ s+=a*n(p); p=p*2.03+7.1; a*=.5; } return s; }
+// smooth enlargement (bicubic) and a touch of sharpening, strongest when the picture is being stretched
+vec3 cub(sampler2D t, vec2 u){ vec2 z=vec2(textureSize(t,0)),p=u*z-.5,f=fract(p),i=floor(p)+.5; vec2 w0=f*(-.5+f*(1.-.5*f)),w1=1.+f*f*(-2.5+1.5*f),w2=f*(.5+f*(2.-1.5*f)),w3=f*f*(-.5+.5*f),w12=w1+w2,o=w2/w12; vec2 a=(i-1.)/z,b=(i+o)/z,d=(i+2.)/z; vec3 r=texture(t,b).rgb*w12.x*w12.y+texture(t,vec2(a.x,b.y)).rgb*w0.x*w12.y+texture(t,vec2(d.x,b.y)).rgb*w3.x*w12.y+texture(t,vec2(b.x,a.y)).rgb*w12.x*w0.y+texture(t,vec2(b.x,d.y)).rgb*w12.x*w3.y; return r/(w12.x*w12.y+w0.x*w12.y+w3.x*w12.y+w12.x*w0.y+w12.x*w3.y); }
+vec3 crisp(sampler2D t, vec2 u, vec2 px){ float mag=1./max(px.x*float(textureSize(t,0).x),.001); vec3 c=mag>1.?cub(t,u):texture(t,u).rgb; vec2 e=px*max(1.,mag*.75); vec3 bl=(texture(t,u+vec2(e.x,0)).rgb+texture(t,u-vec2(e.x,0)).rgb+texture(t,u+vec2(0,e.y)).rgb+texture(t,u-vec2(0,e.y)).rgb)*.25; vec3 d=c-bl; return clamp(c+clamp(d*mix(.35,.8,smoothstep(.8,1.6,mag)),-.09,.09),0.,1.); }
 vec3 shot(sampler2D t, vec2 u, vec4 p, vec4 f){
   float sa=res.x/res.y; vec2 s=(sa>p.w?vec2(1.,p.w/sa):vec2(sa/p.w,1.))/p.x;
   vec2 q=s*.5+p.yz*(1.-s)+(u-.5)*s;
-  if(q.y>f.x){ float d=(q.y-f.x)/(1.-f.x), e=smoothstep(0.,.12,d); float w=n(vec2(q.x*26./(.35+d),q.y*150./(.25+d)-T*1.5))-.5+.5*(n(vec2(q.x*60.,q.y*320.+T*2.2))-.5); q+=vec2(w*.0042,w*.0062)*e*(.35+d); }
-  vec3 c=texture(t,clamp(q,.001,.999)).rgb;
+  vec3 c=crisp(t,clamp(q,.001,.999),s/res);
   if(f.y>0.){ float m=fb4(vec2(u.x*2.2*sa-T*.05,u.y*3.2+T*.022))*fb4(vec2(u.x*1.3*sa+T*.03,u.y*2.-T*.05)+9.); m=smoothstep(.16,.5,m)*smoothstep(.05,.75,u.y); float l=dot(c,vec3(.3,.6,.1)); c=mix(c,mix(vec3(.93,.95,.97),c+.35,.35),m*f.y*(.45+.4*l)); }
   if(f.z>0.){ for(int i=0;i<3;i++){ float z=14.+float(i)*16.; vec2 r=vec2(u.x*z*sa+u.y*z*.16,u.y*1.7+T*(2.1-float(i)*.35)+h(vec2(floor(u.x*z*sa+u.y*z*.16),float(i)))*9.); float id=h(floor(r)+float(i)*3.); vec2 g=fract(r); c+=vec3(.75,.7,.68)*step(.72,id)*smoothstep(.06,.0,abs(g.x-.5))*smoothstep(0.,.5,g.y)*smoothstep(1.,.7,g.y)*(.22-.05*float(i)); } }
   return c; }
@@ -31,20 +33,22 @@ export function projector(canvas) {
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray());
   const u = (n) => gl.getUniformLocation(pr, n), U = Object.fromEntries(['A', 'B', 'res', 'pa', 'pb', 'fa', 'fb', 'k', 'kind', 'T', 'night'].map((n) => [n, u(n)])); gl.uniform1i(U.A, 0); gl.uniform1i(U.B, 1);
   const aniso = gl.getExtension('EXT_texture_filter_anisotropic'), tex = new Map(), wait = new Map(); let tick = 0;
-  const size = () => (innerWidth * devicePixelRatio > 2300 && !navigator.connection?.saveData ? 3840 : innerWidth < 600 && innerHeight < 500 ? 1280 : 1920);
-  async function fetchImg(k, w) { const r = await fetch(url(k, w), { mode: 'cors', referrerPolicy: 'no-referrer' }); if (!r.ok) throw new Error(r.status); return createImageBitmap(await r.blob()); }
+  const phone = Math.min(screen.width, screen.height) < 600, KEEP = phone ? 5 : 7;
+  // how many pixels wide a picture must be to fill this screen at its closest zoom
+  const need = (k) => { const p = photo(k), d = Math.min(devicePixelRatio || 1, 2); return Math.min(phone ? 2560 : 3840, Math.ceil(Math.max(innerWidth, innerHeight * p.w / p.h) * d * 1.2)); };
+  async function fetchImg(k, w) { const r = await fetch(best(k, navigator.connection?.saveData ? Math.min(w, 1280) : w), { mode: 'cors', referrerPolicy: 'no-referrer' }); if (!r.ok) throw new Error(r.status); const b = await r.blob(), bm = await createImageBitmap(b); if (bm.width < w * 1.3) return bm; const q = await createImageBitmap(bm, { resizeWidth: w, resizeHeight: Math.round(w * bm.height / bm.width), resizeQuality: 'high' }); bm.close(); return q; }
   function load(k) { // resolves when ready to draw; failures are remembered for a while so the film moves on
     if (tex.has(k)) { tex.get(k).at = ++tick; return; } if (wait.has(k)) return;
     wait.set(k, 1); const put = (bm) => { const old = tex.get(k); const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bm); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const q of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, q, gl.CLAMP_TO_EDGE); if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4);
-      tex.set(k, { t, a: bm.width / bm.height, w: bm.width, at: old?.at ?? ++tick }); if (old?.t) gl.deleteTexture(old.t); bm.close(); while (tex.size > 9) { const [o, e] = [...tex].sort((x, y) => x[1].at - y[1].at)[0]; if (e.t) gl.deleteTexture(e.t); tex.delete(o); } };
+      tex.set(k, { t, a: bm.width / bm.height, w: bm.width, at: old?.at ?? ++tick }); if (old?.t) gl.deleteTexture(old.t); bm.close(); while (tex.size > KEEP) { const [o, e] = [...tex].sort((x, y) => x[1].at - y[1].at)[0]; if (e.t) gl.deleteTexture(e.t); tex.delete(o); } };
     // a small copy first, so a jump along the line shows something at once; the full picture then takes its place
     let full = false; fetchImg(k, 960).then((bm) => { if (full) bm.close(); else put(bm); }).catch(() => {}); 
-    (async () => { const go = async (w) => { const bm = await fetchImg(k, w); full = true; put(bm); }; try { await go(size()); } catch { await new Promise((r) => setTimeout(r, 1500)); try { await go(1280); } catch (e) { console.warn('photo failed', k, e); if (!tex.has(k)) tex.set(k, { bad: performance.now(), at: ++tick }); } } wait.delete(k); })();
+    (async () => { const go = async (w) => { const bm = await fetchImg(k, w); full = true; put(bm); }; try { await go(need(k)); } catch { await new Promise((r) => setTimeout(r, 1500)); try { await go(1280); } catch (e) { console.warn('photo failed', k, e); if (!tex.has(k)) tex.set(k, { bad: performance.now(), at: ++tick }); } } wait.delete(k); })();
   }
   const ok = (k) => { const e = tex.get(k); if (e?.bad && performance.now() - e.bad > 20000) { tex.delete(k); return false; } return !!e; }, good = (k) => !!tex.get(k)?.t;
   function resize() { const d = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.round(innerWidth * d); canvas.height = Math.round(innerHeight * d); gl.viewport(0, 0, canvas.width, canvas.height); }
   const ease = (x) => x * x * (3 - 2 * x) * 0.5 + x * 0.5, mix = (r, x) => r[0] + (r[1] - r[0]) * x;
-  function put(i, s, x) { const e = tex.get(s.k); gl.activeTexture(i ? gl.TEXTURE1 : gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, e.t); e.at = ++tick; const q = ease(x), n = i ? 'b' : 'a'; gl.uniform4f(U['p' + n], mix(s.z || [1.08, 1.14], q), mix(s.x || [0.5, 0.5], q), mix(s.y || [0.5, 0.5], q), e.a); gl.uniform4f(U['f' + n], s.water ?? 2, s.fx === 'mist' ? 0.6 : s.fx === 'steam' ? 1 : 0, s.fx === 'rain' ? 1 : 0, 0); }
+  function put(i, s, x) { const e = tex.get(s.k); gl.activeTexture(i ? gl.TEXTURE1 : gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, e.t); e.at = ++tick; const q = ease(x), n = i ? 'b' : 'a'; gl.uniform4f(U['p' + n], mix(s.z || [1.08, 1.14], q), mix(s.x || [0.5, 0.5], q), mix(s.y || [0.5, 0.5], q), e.a); gl.uniform4f(U['f' + n], 0, s.fx === 'mist' ? 0.6 : s.fx === 'steam' ? 1 : 0, s.fx === 'rain' ? 1 : 0, 0); }
   /** draw shot b at progress xb; if k<1, coming out of shot a at progress xa */
   function draw({ a, xa, b, xb, k, kind }, T, night = 1) { if (!good(b.k)) return false; if (k < 1 && (!a || !good(a.k))) k = 1; put(1, b, xb); if (k < 1) put(0, a, xa); gl.uniform2f(U.res, canvas.width, canvas.height); gl.uniform1f(U.k, k); gl.uniform1f(U.kind, kind); gl.uniform1f(U.T, T); gl.uniform1f(U.night, night); gl.drawArrays(gl.TRIANGLES, 0, 3); return true; }
   resize(); addEventListener('resize', resize); return { load, ok, good, draw };

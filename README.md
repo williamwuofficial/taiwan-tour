@@ -2,8 +2,8 @@
 
 Watch Taiwan go past as a short film, then pick somewhere to visit.
 
-- **Tour** (`index.html`): a looping film of 13 stops and 50 photographs. Slow camera moves, dissolves and titles are all computed from one clock, so any moment can be scrubbed to. When it pauses, water, mist and birds keep moving.
-- **Explore** (`explore.html`): a 3D relief map with 22 places. Each opens a photo gallery, practical notes and links to official sites.
+- **Tour** (`index.html`): a looping film of 13 stops and 50 photographs. Slow camera moves, dissolves and titles are all computed from one clock, so any moment can be scrubbed to. When it pauses, mist, birds and lanterns keep moving.
+- **Explore** (`explore.html`): a 3D relief map with 22 places. Each opens a photo gallery, practical notes, Google Maps links and official sites and apps. The high-speed rail and Taiwan Railway trains can be tapped too.
 
 The map, its icons and the film effects are drawn in code, with [three.js](https://threejs.org) and WebGL. Photos are loaded from Wikimedia Commons, each with its credit and licence on screen. No build step.
 
@@ -20,10 +20,11 @@ Then open http://localhost:5181.
 | File | What it does |
 |---|---|
 | `js/tour/scenes.js` | The film as data: photos, lines, camera moves |
-| `js/tour/film.js` | The projector: transitions, grade, water, mist, birds |
+| `js/tour/film.js` | The projector: transitions, grade, sharpening, mist, birds |
 | `js/tour/main.js` | Timeline, titles and playback |
 | `js/photos.js` | Every photo, with author and licence (made by `tools/photos.py`) |
 | `js/details.js` | Fuller notes and official links for each place |
+| `js/travel.js` | Google Maps searches, official apps, the two railways |
 | `js/models.js`, `js/core.js`, `js/cine.js` | 3D landmarks and icons |
 | `js/explore.js`, `js/places.js` | The map and its text |
 | `tools/` | Scripts that made `data/` (one-off) |

@@ -14,6 +14,8 @@ const CC = (l) => { if (l === 'CC0') return 'https://creativecommons.org/publicd
 const TH = [330, 500, 960, 1280, 1920, 3840];
 /** url at (about) the width asked for, from Wikimedia's standard sizes */
 export const url = (k, w) => { const p = P[k], f = p.p.split('/').pop(), s = TH.find((t) => t >= w) || 3840, q = s < p.w ? s : 1920; return `https://upload.wikimedia.org/wikipedia/commons/thumb/${p.p}/${q}px-${f}`; };
+/** smallest file at least w wide: a standard size, or the photographer's original */
+export const best = (k, w) => { const p = P[k], s = TH.find((t) => t >= w * 0.95) || 3840; return s < p.w ? url(k, s) : 'https://upload.wikimedia.org/wikipedia/commons/' + p.p; };
 export const page = (k) => 'https://commons.wikimedia.org/wiki/File:' + P[k].p.split('/').pop();
 export const photo = (k) => P[k];
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

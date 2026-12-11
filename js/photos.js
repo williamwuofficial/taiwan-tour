@@ -90,6 +90,7 @@ const P = {
   loveriver7: {"p": "6/63/Gondola_on_Love_River,_Kaohsiung,_Taiwan.JPG", "w": 4000, "h": 3000, "by": "SSR2000", "lic": "CC BY-SA 3.0", "alt": "A gondola on Love River"},
   loveriver23: {"p": "e/ee/Night_skyline_of_Kaohsiung,_Taiwan_2009.jpg", "w": 3446, "h": 1938, "by": "danny chu from Kota Kinabalu, Malaysia", "lic": "CC BY 2.0", "alt": "The harbour skyline"},
   loveriver18: {"p": "e/e6/Kaohsiung_Music_Center_20240919-1.jpg", "w": 5184, "h": 3456, "by": "Suicasmo", "lic": "CC BY-SA 4.0", "alt": "The music center glowing purple"},
+  loveriver5: {"p": "6/6a/Kaohsiung_night_skyline_20130430.jpg", "w": 4651, "h": 3101, "by": "Jirka Matousek", "lic": "CC BY 2.0", "alt": "Kaohsiung’s harbour at night"},
   kao227: {"p": "2/22/Dagang_Bridge_-_Kaohsiung_-_%E5%A4%A7%E6%B8%AF%E6%A9%8B_(2026)_-_img_08.jpg", "w": 4032, "h": 3024, "by": "Chainwit.", "lic": "CC BY 4.0", "alt": "Great Harbor Bridge"},
   kao212: {"p": "d/d2/Skyline_of_Kaohsiung_Harbor_2014.jpg", "w": 2763, "h": 1842, "by": "yudeLin from Kaohsiung, Taiwan, Republic of China", "lic": "CC BY 2.0", "alt": "The harbour at sunset"},
   kao259: {"p": "f/fc/Dayi_Pier-2_Station,_Kaohsiung,_Jan_2025_(2).jpg", "w": 4080, "h": 3072, "by": "Ralff Nestor Nacor", "lic": "CC BY-SA 4.0", "alt": "The tram at Pier-2"},
@@ -130,11 +131,18 @@ const P = {
   gaomei8: {"p": "2/2d/Uca_arcuata_in_Gaomei_Wetland_2.jpg", "w": 2766, "h": 1844, "by": "Rick888chen", "lic": "CC BY-SA 4.0", "alt": "A fiddler crab"},
   gm20: {"p": "9/9c/%E5%8F%B0%E4%B8%AD%E9%AB%98%E7%BE%8E%E6%BF%95%E5%9C%B0%E5%A4%95%E9%99%BD.jpg", "w": 3600, "h": 2400, "by": "周慧珍", "lic": "CC BY-SA 4.0", "alt": "Gold over the flats"},
   gm22: {"p": "f/fc/Alick03_%E9%AB%98%E7%BE%8E%E6%BF%95%E5%9C%B0_%E5%A4%95%E9%99%BD%E8%A5%BF%E4%B8%8B.jpg", "w": 9347, "h": 6231, "by": "Alick0722", "lic": "CC BY-SA 4.0", "alt": "Evening at Gaomei"},
+  hsr3: {"p": "0/09/THSR_700T_TR17_20130907.jpg", "w": 4490, "h": 2820, "by": "Rsa", "lic": "CC BY-SA 3.0", "alt": "A 700T train on the viaduct"},
+  hsr44: {"p": "d/d5/%E5%8F%B0%E7%81%A3%E9%AB%98%E9%90%B5700T_TR17,_%E5%8F%B0%E5%8D%97%E8%BB%8A%E7%AB%99_(20250308)_(54385896954).jpg", "w": 7479, "h": 4986, "by": "Takeshi Aida", "lic": "CC BY-SA 2.0", "alt": "Pulling into Tainan station"},
+  hsr33: {"p": "9/97/2019-09-30_Railway_to_Galaxy.jpg", "w": 5703, "h": 3802, "by": "Nico Kaiser", "lic": "CC BY 2.0", "alt": "The high-speed line at night"},
+  hsr27: {"p": "b/be/Train_interior_of_THSR_700T_2015-12-06.jpg", "w": 5184, "h": 3456, "by": "Chi-Hung Lin", "lic": "CC BY-SA 2.0", "alt": "Inside a standard car"},
+  hsr38: {"p": "7/7f/THSR_700T_arrived_Platform_1,_Hsinchu_Station_20140429.jpg", "w": 4000, "h": 3000, "by": "T Gordon Cheng", "lic": "CC BY-SA 4.0", "alt": "At the platform in Hsinchu"},
 };
 const CC = (l) => { if (l === 'CC0') return 'https://creativecommons.org/publicdomain/zero/1.0/'; const m = l.match(/^CC (BY(?:-SA)?) ([\d.]+)(?: (\w\w))?/); return m && `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/${m[3] ? m[3] + '/' : ''}`; };
 const TH = [330, 500, 960, 1280, 1920, 3840];
 /** url at (about) the width asked for, from Wikimedia's standard sizes */
 export const url = (k, w) => { const p = P[k], f = p.p.split('/').pop(), s = TH.find((t) => t >= w) || 3840, q = s < p.w ? s : 1920; return `https://upload.wikimedia.org/wikipedia/commons/thumb/${p.p}/${q}px-${f}`; };
+/** smallest file at least w wide: a standard size, or the photographer's original */
+export const best = (k, w) => { const p = P[k], s = TH.find((t) => t >= w * 0.95) || 3840; return s < p.w ? url(k, s) : 'https://upload.wikimedia.org/wikipedia/commons/' + p.p; };
 export const page = (k) => 'https://commons.wikimedia.org/wiki/File:' + P[k].p.split('/').pop();
 export const photo = (k) => P[k];
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

@@ -1,6 +1,6 @@
-import { scenes } from './scenes.js?v=2';
-import { projector, airborne } from './film.js';
-import { credit, photo, url } from '../photos.js';
+import { scenes } from './scenes.js?v=3';
+import { projector, airborne } from './film.js?v=3';
+import { credit, photo, url } from '../photos.js?v=3';
 import { places } from '../places.js';
 
 const $ = (s) => document.querySelector(s), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
